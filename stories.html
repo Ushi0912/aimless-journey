@@ -32,10 +32,17 @@
 <script src="stories-data.js"></script>
 <script>
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function fmt(s) {
+  return s.split('\n').map(function (line) {
+    var t = esc(line.replace(/\s+$/, ''));
+    return t.trim() ? '<p class="ln">' + t + '</p>' : '<p class="sp"></p>';
+  }).join('');
+}
+
 (function (WORKS) {
   document.getElementById('works').innerHTML = WORKS.map(function (w, i) {
     var postBtn = w.post ? '<p><a class="btn" href="' + w.post + '" target="_blank" rel="noopener">元の投稿を見る</a></p>' : '';
-    var body = w.body ? '<div class="body">' + esc(w.body) + '</div>' : '<div class="body"><span class="small">本文は準備中です。</span></div>';
+    var body = w.body ? '<div class="body">' + fmt(w.body) + '</div>' : '<div class="body"><span class="small">本文は準備中です。</span></div>';
     return '<div class="work" id="w' + i + '"><h3>' + esc(w.title) + '</h3><div class="desc">' + esc(w.desc) + '<br>' + w.date + '</div>' +
       '<button class="btn toggle" onclick="document.getElementById(\'w' + i + '\').classList.toggle(\'open\')">本文を開く／閉じる</button>' + body + postBtn + '</div>';
   }).join('');
