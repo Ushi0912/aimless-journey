@@ -7,7 +7,7 @@
 html{ -webkit-text-size-adjust:100%; }
 body{
   font-family:"Shippori Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif;
-  background:var(--bg); color:var(--ink); line-height:2.15; font-size:15px; letter-spacing:.03em;
+  background:var(--bg); color:var(--ink); line-height:1.9; font-size:13.5px; letter-spacing:.02em; line-break:strict;
 }
 a{ color:var(--ink); }
 img{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
@@ -19,15 +19,15 @@ nav.main{ position:fixed; left:0; right:0; bottom:0; z-index:50; display:flex; f
 nav.main a{ flex:1 1 22%; text-align:center; font-size:12px; padding:9px 2px; letter-spacing:.02em; line-height:1.35; }
 nav.main a{ text-decoration:none; border:1px solid var(--line); border-radius:999px; background:#fff; }
 nav.main a.now{ background:var(--ink); color:#fff; border-color:var(--ink); }
-h2.sec{ font-size:20px; letter-spacing:.1em; margin:46px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+h2.sec{ font-size:19px; letter-spacing:.1em; margin:34px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
 h2.sec:first-of-type{ margin-top:0; }
-p{ margin:18px 0; }
+p{ margin:12px 0; }
 .small{ font-size:12.5px; color:var(--sub); line-height:1.9; }
 .card{ border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin:16px 0; background:#fff; }
 .btn{ display:inline-block; text-decoration:none; border:1px solid var(--ink); border-radius:999px; padding:8px 18px; font-size:13px; background:#fff; }
 .btn.solid{ background:var(--ink); color:#fff; }
 ul.plain{ list-style:none; }
-ul.plain li{ padding:10px 0; border-bottom:1px dashed var(--line); line-height:1.9; }
+ul.plain li{ padding:4px 0; line-height:1.8; }
 ul.plain li:last-child{ border-bottom:none; }
 .kw{ color:var(--sub); font-size:13px; line-height:2; }
 /* entrance */
@@ -77,7 +77,7 @@ footer.site{ text-align:center; color:var(--sub); font-size:12px; padding:30px 0
 .reader-meta{ color:var(--sub); font-size:12.5px; margin-top:2px; }
 .reader-close{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--soft); color:var(--sub); font-size:17px; line-height:1; cursor:pointer; }
 .reader-scroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:20px 22px 56px; }
-.reader-body{ line-height:2.0; }
+.reader-body{ line-height:1.95; font-size:14px; }
 .reader-body p.ln{ margin:0 0 .45em; }
 .reader-body p.sp{ margin:0 0 .9em; }
 .reader-post{ margin-top:28px; text-align:center; }
