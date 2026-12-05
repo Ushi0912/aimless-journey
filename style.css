@@ -7,7 +7,7 @@
 html{ -webkit-text-size-adjust:100%; }
 body{
   font-family:"Shippori Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif;
-  background:var(--bg); color:var(--ink); line-height:1.9; font-size:15px;
+  background:var(--bg); color:var(--ink); line-height:2.0; font-size:15px;
 }
 a{ color:var(--ink); }
 img{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
@@ -18,15 +18,15 @@ header.site .tagline{ color:var(--sub); font-size:12px; letter-spacing:.08em; ma
 nav.main{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:18px 0 26px; border-bottom:1px solid var(--line); margin-bottom:34px; }
 nav.main a{ text-decoration:none; font-size:13px; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:#fff; }
 nav.main a.now{ background:var(--ink); color:#fff; border-color:var(--ink); }
-h2.sec{ font-size:16px; letter-spacing:.1em; margin:38px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+h2.sec{ font-size:16px; letter-spacing:.1em; margin:46px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
 h2.sec:first-of-type{ margin-top:0; }
-p{ margin:10px 0; }
-.small{ font-size:12.5px; color:var(--sub); }
-.card{ border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin:14px 0; background:#fff; }
+p{ margin:14px 0; }
+.small{ font-size:12.5px; color:var(--sub); line-height:1.9; }
+.card{ border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin:16px 0; background:#fff; }
 .btn{ display:inline-block; text-decoration:none; border:1px solid var(--ink); border-radius:999px; padding:8px 18px; font-size:13px; background:#fff; }
 .btn.solid{ background:var(--ink); color:#fff; }
 ul.plain{ list-style:none; }
-ul.plain li{ padding:6px 0; border-bottom:1px dashed var(--line); }
+ul.plain li{ padding:10px 0; border-bottom:1px dashed var(--line); line-height:1.9; }
 ul.plain li:last-child{ border-bottom:none; }
 .kw{ color:var(--sub); font-size:13px; line-height:2; }
 /* entrance */
