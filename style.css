@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap');
 :root{
   --ink:#2b2b2b; --sub:#7a7a7a; --line:#e8e8e8; --bg:#ffffff;
   --soft:#fafafa; --accent:#2b2b2b; --radius:14px;
@@ -5,7 +6,7 @@
 *{box-sizing:border-box; margin:0; padding:0;}
 html{ -webkit-text-size-adjust:100%; }
 body{
-  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif;
   background:var(--bg); color:var(--ink); line-height:1.9; font-size:15px;
 }
 a{ color:var(--ink); }
