@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Media — Aimless journey</title>
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="title">Media</div>
+    <div class="tagline">夢絵ギャラリー</div>
+  </header>
+  <nav class="main">
+    <a href="home.html">Top</a>
+    <a href="about.html">About</a>
+    <a href="character.html">Character</a>
+    <a href="posts.html">Posts</a>
+    <a href="stories.html">Short stories</a>
+    <a href="media.html" class="now">Media</a>
+    <a href="templates.html">Templates</a>
+  </nav>
+
+  <p class="small">画像をタップすると大きく表示されます。画像は保存できない仕様になっています。無断転載・無断使用はご遠慮ください。</p>
+  <div class="grid" id="grid"></div>
+
+  <div class="viewer" id="viewer">
+    <div class="big protected" id="big"></div>
+    <p id="cap" style="margin-top:12px;"></p>
+    <p><a class="btn" id="postlink" href="#" target="_blank" rel="noopener" style="display:none;">解説ポストを見る</a></p>
+  </div>
+
+  <footer class="site">© indenwolken</footer>
+</div>
+<script>
+// 画像が届き次第、ここに追加します（src=画像ファイル, cap=説明, post=解説ポストのURL）
+var ITEMS = [
+  // { src: 'images/sample.jpg', cap: '説明文', post: 'https://x.com/...' }
+];
+var grid = document.getElementById('grid');
+if (!ITEMS.length) grid.innerHTML = '<p class="small">画像は準備中です。</p>';
+grid.innerHTML = ITEMS.map(function (it, i) {
+  return '<div class="cell protected" data-i="' + i + '" style="background-image:url(' + it.src + ')"></div>';
+}).join('');
+grid.addEventListener('click', function (e) {
+  var cell = e.target.closest('.cell'); if (!cell) return;
+  var it = ITEMS[Number(cell.dataset.i)];
+  document.getElementById('big').style.backgroundImage = 'url(' + it.src + ')';
+  document.getElementById('cap').textContent = it.cap || '';
+  var link = document.getElementById('postlink');
+  if (it.post) { link.href = it.post; link.style.display = ''; } else { link.style.display = 'none'; }
+  var v = document.getElementById('viewer');
+  v.classList.add('open');
+  v.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

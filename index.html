@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="gate">
+  <div class="gate-box">
+    <h1>Aimless journey</h1>
+    <p class="note">こちらはフォロワー様向けの、パスワード制のまとめサイトです。<br>
+    R-18 content ahead — enter if you dare.<br>
+    パスワードをお持ちの方のみお進みください。</p>
+    <input type="password" id="pw" placeholder="password" autocomplete="off">
+    <button id="go">Enter</button>
+    <p class="err" id="err"></p>
+    <p class="small">© indenwolken</p>
+  </div>
+</div>
+<script>
+var PASSWORD_HASH = "b38f0af35347b738629db7e507ca3e53f97795199ee520bb4dbf381aa691a117";
+async function sha256(text) {
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+}
+async function enter() {
+  var v = document.getElementById('pw').value;
+  if (await sha256(v) === PASSWORD_HASH) {
+    sessionStorage.setItem('entered', 'yes');
+    location.href = 'home.html';
+  } else {
+    document.getElementById('err').textContent = 'パスワードが違います。';
+  }
+}
+document.getElementById('go').addEventListener('click', enter);
+document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') enter(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+:root{
+  --ink:#2b2b2b; --sub:#7a7a7a; --line:#e8e8e8; --bg:#ffffff;
+  --soft:#fafafa; --accent:#2b2b2b; --radius:14px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.9; font-size:15px;
+}
+a{ color:var(--ink); }
+img{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
+.wrap{ max-width:680px; margin:0 auto; padding:0 20px 80px; }
+header.site{ padding:36px 0 8px; text-align:center; }
+header.site .title{ font-size:22px; letter-spacing:.14em; font-weight:600; }
+header.site .tagline{ color:var(--sub); font-size:12px; letter-spacing:.08em; margin-top:4px; }
+nav.main{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:18px 0 26px; border-bottom:1px solid var(--line); margin-bottom:34px; }
+nav.main a{ text-decoration:none; font-size:13px; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:#fff; }
+nav.main a.now{ background:var(--ink); color:#fff; border-color:var(--ink); }
+h2.sec{ font-size:16px; letter-spacing:.1em; margin:38px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+h2.sec:first-of-type{ margin-top:0; }
+p{ margin:10px 0; }
+.small{ font-size:12.5px; color:var(--sub); }
+.card{ border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin:14px 0; background:#fff; }
+.btn{ display:inline-block; text-decoration:none; border:1px solid var(--ink); border-radius:999px; padding:8px 18px; font-size:13px; background:#fff; }
+.btn.solid{ background:var(--ink); color:#fff; }
+ul.plain{ list-style:none; }
+ul.plain li{ padding:6px 0; border-bottom:1px dashed var(--line); }
+ul.plain li:last-child{ border-bottom:none; }
+.kw{ color:var(--sub); font-size:13px; line-height:2; }
+/* entrance */
+.gate{ min-height:100svh; display:flex; align-items:center; justify-content:center; padding:24px; }
+.gate-box{ max-width:420px; width:100%; text-align:center; }
+.gate-box h1{ font-size:24px; letter-spacing:.16em; font-weight:600; }
+.gate-box .note{ color:var(--sub); font-size:13px; margin:14px 0 22px; }
+.gate-box input{ width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:10px; font-size:16px; text-align:center; background:var(--soft); }
+.gate-box button{ width:100%; margin-top:12px; padding:13px; border:none; border-radius:10px; background:var(--ink); color:#fff; font-size:15px; letter-spacing:.1em; }
+.gate-box .err{ color:#c0392b; font-size:13px; min-height:20px; margin-top:10px; }
+/* posts */
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+.tabs button{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 16px; font-size:13px; cursor:pointer; }
+.tabs button.now{ background:var(--ink); color:#fff; border-color:var(--ink); }
+.searchbox{ width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:var(--soft); }
+.post{ border-bottom:1px solid var(--line); padding:14px 2px; }
+.post .date{ font-size:12px; color:var(--sub); }
+.post .txt{ white-space:pre-wrap; word-break:break-word; margin:4px 0; }
+.post .meta{ font-size:12px; color:var(--sub); }
+.post .meta a{ color:var(--sub); }
+/* stories */
+.work{ border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin:14px 0; }
+.work h3{ font-size:16px; margin-bottom:4px; }
+.work .desc{ color:var(--sub); font-size:13px; }
+.work .body{ white-space:pre-wrap; margin-top:14px; display:none; }
+.work.open .body{ display:block; }
+.work .toggle{ margin-top:10px; }
+/* media */
+.grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.grid .cell{ aspect-ratio:1; background-size:cover; background-position:center; border-radius:8px; background-color:var(--soft); cursor:pointer; }
+.viewer{ display:none; margin-top:16px; }
+.viewer.open{ display:block; }
+.viewer .big{ width:100%; aspect-ratio:auto; border-radius:var(--radius); background-size:contain; background-repeat:no-repeat; background-position:center; background-color:var(--soft); min-height:300px; }
+footer.site{ text-align:center; color:var(--sub); font-size:12px; padding:30px 0 10px; border-top:1px solid var(--line); margin-top:50px; }

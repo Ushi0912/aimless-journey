@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Templates — Aimless journey</title>
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="title">Templates</div>
+    <div class="tagline">配布テンプレート</div>
+  </header>
+  <nav class="main">
+    <a href="home.html">Top</a>
+    <a href="about.html">About</a>
+    <a href="character.html">Character</a>
+    <a href="posts.html">Posts</a>
+    <a href="stories.html">Short stories</a>
+    <a href="media.html">Media</a>
+    <a href="templates.html" class="now">Templates</a>
+  </nav>
+
+  <h2 class="sec">使うときのルール</h2>
+  <ul class="plain">
+    <li>使った際はクレジット表記をお願いします</li>
+    <li>再配布・自作発言は禁止です</li>
+    <li>（そのほかのルールは順次追加します）</li>
+  </ul>
+
+  <h2 class="sec">テンプレート一覧</h2>
+  <div id="list"><p class="small">テンプレートは準備中です。</p></div>
+
+  <footer class="site">© indenwolken</footer>
+</div>
+<script>
+// テンプレートが届き次第、ここに追加します（name=名前, img=見本画像, file=ダウンロード用ファイル, desc=説明）
+var TEMPLATES = [
+  // { name: '4分割テンプレ', img: 'images/tpl-sample.jpg', file: 'files/tpl.png', desc: '説明文' }
+];
+if (TEMPLATES.length) {
+  document.getElementById('list').innerHTML = TEMPLATES.map(function (t) {
+    return '<div class="card"><p><strong>' + t.name + '</strong></p>' +
+      (t.img ? '<div class="protected" style="height:200px;border-radius:10px;background:url(' + t.img + ') center/contain no-repeat #fafafa;"></div>' : '') +
+      '<p class="small">' + (t.desc || '') + '</p>' +
+      (t.file ? '<p><a class="btn solid" href="' + t.file + '" download>ダウンロード</a></p>' : '') + '</div>';
+  }).join('');
+}
+</script>
+</body>
+</html>
