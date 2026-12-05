@@ -21,7 +21,7 @@
   </div>
 </div>
 <script>
-var PASSWORD_HASH = "2d0ece1924e6c1148428153ab4aca4eccc6205b8b913871ff44cd9d05e425301";
+var PASSWORD_HASH = "005c5b83e3d9b7da6103f819764dc9054d4545c4e9dad2e6955ad027b4492d9d";
 async function sha256(text) {
   var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
