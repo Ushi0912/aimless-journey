@@ -7,7 +7,7 @@
 html{ -webkit-text-size-adjust:100%; }
 body{
   font-family:"Shippori Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif;
-  background:var(--bg); color:var(--ink); line-height:1.9; font-size:13.5px; letter-spacing:.02em; line-break:strict;
+  background:var(--bg); color:var(--ink); line-height:1.85; font-size:13.5px; letter-spacing:.02em; line-break:strict;
 }
 a{ color:var(--ink); }
 img{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
