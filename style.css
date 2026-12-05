@@ -96,3 +96,6 @@ nav.main .brk{ flex:0 0 100%; height:0; }
 .mk{ background:#f1eeee; padding:1px 4px; border-radius:0; }
 
 footer.site::before{ content:"⟡"; display:block; color:#c9c9c9; font-size:11px; margin-bottom:12px; }
+
+ul.ng li{ font-weight:500; }
+p.gap-s{ margin-top:22px; }
