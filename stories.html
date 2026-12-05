@@ -24,11 +24,25 @@
     <a href="templates.html">Templates</a>
   </nav>
 
-  <p class="small">タイトルをタップすると本文が開きます。本文は順次追加中です。</p>
+  <p class="small">作品をタップすると本文が開きます。</p>
   <div id="works"></div>
 
   <footer class="site">© indenwolken</footer>
 </div>
+<div class="reader" id="reader" hidden>
+  <div class="reader-back" onclick="closeReader()"></div>
+  <div class="reader-box">
+    <div class="reader-head">
+      <div><h3 id="readerTitle"></h3><div class="reader-meta" id="readerMeta"></div></div>
+      <button class="reader-close" onclick="closeReader()" aria-label="閉じる">×</button>
+    </div>
+    <div class="reader-scroll" id="readerScroll">
+      <div class="reader-body" id="readerBody"></div>
+      <div class="reader-post" id="readerPost"></div>
+    </div>
+  </div>
+</div>
+
 <script src="stories-data.js"></script>
 <script>
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -39,14 +53,30 @@ function fmt(s) {
   }).join('');
 }
 
-(function (WORKS) {
+function renderWorks(WORKS) {
+  window.__WORKS = WORKS;
   document.getElementById('works').innerHTML = WORKS.map(function (w, i) {
-    var postBtn = w.post ? '<p><a class="btn" href="' + w.post + '" target="_blank" rel="noopener">元の投稿を見る</a></p>' : '';
-    var body = w.body ? '<div class="body">' + fmt(w.body) + '</div>' : '<div class="body"><span class="small">本文は準備中です。</span></div>';
-    return '<div class="work" id="w' + i + '"><h3>' + esc(w.title) + '</h3><div class="desc">' + esc(w.desc) + '<br>' + w.date + '</div>' +
-      '<button class="btn toggle" onclick="document.getElementById(\'w' + i + '\').classList.toggle(\'open\')">本文を開く／閉じる</button>' + body + postBtn + '</div>';
+    return '<div class="work" data-i="' + i + '"><h3>' + esc(w.title) + '</h3><div class="desc">' + esc(w.desc) + '<br>' + w.date + '</div><div class="hint">タップで本文を読む</div></div>';
   }).join('');
-})(window.STORIES_DATA);
+  Array.prototype.forEach.call(document.querySelectorAll('.work'), function (el) {
+    el.addEventListener('click', function () { openReader(+el.getAttribute('data-i')); });
+  });
+}
+function openReader(i) {
+  var w = window.__WORKS[i]; if (!w) return;
+  document.getElementById('readerTitle').textContent = w.title;
+  document.getElementById('readerMeta').textContent = (w.desc || '') + '  ' + (w.date || '');
+  document.getElementById('readerBody').innerHTML = w.body ? fmt(w.body) : '<p class="small">本文は準備中です。</p>';
+  document.getElementById('readerPost').innerHTML = w.post ? '<a class="btn" href="' + w.post + '" target="_blank" rel="noopener">元の投稿を見る</a>' : '';
+  document.getElementById('reader').hidden = false;
+  document.getElementById('readerScroll').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeReader() {
+  document.getElementById('reader').hidden = true;
+  document.body.style.overflow = '';
+}
+renderWorks(window.STORIES_DATA);
 </script>
 </body>
 </html>
