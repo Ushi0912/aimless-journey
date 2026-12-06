@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=42">
-<script src="common.js?v=42"></script>
+<link rel="stylesheet" href="style.css?v=43">
+<script src="common.js?v=43"></script>
 </head>
 <body>
 <div class="wrap">
@@ -145,12 +145,12 @@ function fillGrid(gridId, items) {
     return '<div class="cell protected" data-i="' + i + '" style="background-image:url(' + resolveSrc(it.src) + ')"></div>';
   }).join('');
 }
-function openViewer(items, i, bigId, capId, linkId, viewerId) {
+function openViewer(items, i, bigId, capId, linkId, viewerId, showLink) {
   var it = items[i];
   document.getElementById(bigId).style.backgroundImage = 'url(' + resolveSrc(it.src) + ')';
   document.getElementById(capId).textContent = it.cap || '';
   var link = document.getElementById(linkId);
-  if (it.post) { link.href = it.post; link.style.display = ''; } else { link.style.display = 'none'; }
+  if (showLink && it.post) { link.href = it.post; link.style.display = ''; } else { link.style.display = 'none'; }
   var v = document.getElementById(viewerId);
   v.classList.add('open');
   v.scrollIntoView({ behavior: 'smooth' });
@@ -159,11 +159,11 @@ fillGrid('grid', ITEMS);
 fillGrid('tgrid', TEMPLATES);
 document.getElementById('grid').addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
-  openViewer(ITEMS, Number(cell.dataset.i), 'big', 'cap', 'postlink', 'viewer');
+  openViewer(ITEMS, Number(cell.dataset.i), 'big', 'cap', 'postlink', 'viewer', false);
 });
 document.getElementById('tgrid').addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
-  openViewer(TEMPLATES, Number(cell.dataset.i), 'tbig', 'tcap', 'tpostlink', 'tviewer');
+  openViewer(TEMPLATES, Number(cell.dataset.i), 'tbig', 'tcap', 'tpostlink', 'tviewer', true);
 });
 </script>
 </body>
