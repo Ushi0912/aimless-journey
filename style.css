@@ -109,3 +109,8 @@ p.gap-s{ margin-top:22px; }
   .rv{ opacity:1; transform:none; transition:none; }
   .post, .work{ animation:none; }
 }
+
+.pimgs{ margin-top:12px; }
+.pimgs img{ width:100%; border-radius:12px; display:block; }
+.pimgs.multi{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.pimgs.multi img{ aspect-ratio:1/1; object-fit:cover; }
