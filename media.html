@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=31">
-<script src="common.js?v=31"></script>
+<link rel="stylesheet" href="style.css?v=32">
+<script src="common.js?v=32"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="site">
     <div class="title">Media</div>
-    <div class="tagline">夢絵ギャラリー</div>
+    <div class="tagline">夢絵・テンプレート</div>
   </header>
   <nav class="main">
     <a href="home.html">Top</a>
@@ -20,30 +20,57 @@
     <a href="character.html">Character</a><span class="brk"></span>
     <a href="stories.html">Short stories</a>
     <a href="media.html" class="now">Media</a>
-    <a href="templates.html">Templates</a>
   </nav>
 
-  <p class="small">画像をタップすると大きく表示されます。画像は保存できない仕様になっています。無断転載・無断使用はご遠慮ください。</p>
-  <div class="grid" id="grid"></div>
+  <div class="tabs" id="mtabs">
+    <button type="button" data-sec="illust" class="now">Illust</button>
+    <button type="button" data-sec="template">Template</button>
+  </div>
 
-  <div class="viewer" id="viewer">
-    <div class="big protected" id="big"></div>
-    <p id="cap" style="margin-top:12px;"></p>
-    <p><a class="btn" id="postlink" href="#" target="_blank" rel="noopener" style="display:none;">解説ポストを見る</a></p>
+  <div id="sec-illust">
+    <p class="small">画像をタップすると大きく表示されます。画像は保存できない仕様になっています。無断転載・無断使用はご遠慮ください。</p>
+    <div class="grid" id="grid"></div>
+    <div class="viewer" id="viewer">
+      <div class="big protected" id="big"></div>
+      <p id="cap" style="margin-top:12px;"></p>
+      <p><a class="btn" id="postlink" href="#" target="_blank" rel="noopener" style="display:none;">解説ポストを見る</a></p>
+    </div>
+  </div>
+
+  <div id="sec-template" hidden>
+    <h2 class="sec">使うときのルール</h2>
+    <ul class="plain">
+      <li>使った際はクレジット表記をお願いします</li>
+      <li>再配布・自作発言は禁止です</li>
+      <li>（そのほかのルールは順次追加します）</li>
+    </ul>
+    <h2 class="sec">テンプレート一覧</h2>
+    <div id="list"><p class="small">テンプレートは準備中です。</p></div>
   </div>
 
   <footer class="site">© akibi_n</footer>
 </div>
 <script>
+// Illust / Template の切り替え
+document.getElementById('mtabs').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#mtabs button').forEach(function (x) { x.classList.remove('now'); });
+  b.classList.add('now');
+  document.getElementById('sec-illust').hidden = b.dataset.sec !== 'illust';
+  document.getElementById('sec-template').hidden = b.dataset.sec !== 'template';
+});
 // 画像が届き次第、ここに追加します（src=画像ファイル, cap=説明, post=解説ポストのURL）
 var ITEMS = [
   // { src: 'images/sample.jpg', cap: '説明文', post: 'https://x.com/...' }
 ];
 var grid = document.getElementById('grid');
-if (!ITEMS.length) grid.innerHTML = '<p class="small">画像は準備中です。</p>';
-grid.innerHTML = ITEMS.map(function (it, i) {
-  return '<div class="cell protected" data-i="' + i + '" style="background-image:url(' + it.src + ')"></div>';
-}).join('');
+if (!ITEMS.length) {
+  grid.innerHTML = '<p class="small">画像は準備中です。</p>';
+} else {
+  grid.innerHTML = ITEMS.map(function (it, i) {
+    return '<div class="cell protected" data-i="' + i + '" style="background-image:url(' + it.src + ')"></div>';
+  }).join('');
+}
 grid.addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
   var it = ITEMS[Number(cell.dataset.i)];
@@ -55,6 +82,18 @@ grid.addEventListener('click', function (e) {
   v.classList.add('open');
   v.scrollIntoView({ behavior: 'smooth' });
 });
+// テンプレートが届き次第、ここに追加します（name=名前, img=見本画像, file=ダウンロード用ファイル, desc=説明）
+var TEMPLATES = [
+  // { name: '4分割テンプレ', img: 'images/tpl-sample.jpg', file: 'files/tpl.png', desc: '説明文' }
+];
+if (TEMPLATES.length) {
+  document.getElementById('list').innerHTML = TEMPLATES.map(function (t) {
+    return '<div class="card"><p><strong>' + t.name + '</strong></p>' +
+      (t.img ? '<div class="protected" style="height:200px;border-radius:10px;background:url(' + t.img + ') center/contain no-repeat #fafafa;"></div>' : '') +
+      '<p class="small">' + (t.desc || '') + '</p>' +
+      (t.file ? '<p><a class="btn solid" href="' + t.file + '" download>ダウンロード</a></p>' : '') + '</div>';
+  }).join('');
+}
 </script>
 </body>
 </html>
