@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Posts — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=29">
-<script src="common.js?v=29"></script>
+<link rel="stylesheet" href="style.css?v=30">
+<script src="common.js?v=30"></script>
 </head>
 <body>
 <div class="wrap">
@@ -49,7 +49,7 @@ function allPosts() {
 function render(reset) {
   if (reset) shown = 0;
   var q = document.getElementById('q').value.trim();
-  current = allPosts().filter(function (p) { return !q || p.text.indexOf(q) >= 0; });
+  current = allPosts().filter(function (p) { return !q || p.text.indexOf(q) >= 0 || (p.thread && p.thread.some(function (t) { return t.text.indexOf(q) >= 0; })); });
   shown = Math.min(shown + PAGE, current.length);
   var html = current.slice(0, shown).map(function (p) {
     var imgs = '';
@@ -58,13 +58,34 @@ function render(reset) {
         return '<a href="https://x.com/akibi_n/status/' + p.id + '" target="_blank" rel="noopener"><img src="' + u + '?name=medium" alt="" loading="lazy" referrerpolicy="no-referrer"></a>';
       }).join('') + '</div>';
     }
-    return '<div class="post"><div class="date">' + p.date + '</div><div class="txt">' + esc(p.text) + '</div>' + imgs +
+    var th = '';
+    if (p.thread && p.thread.length) {
+      th = '<button class="thbtn" type="button">ツリーの続き（' + p.thread.length + '件）</button>' +
+        '<div class="thread" hidden>' + p.thread.map(function (t) {
+          var ti = '';
+          if (t.imgs && t.imgs.length) {
+            ti = '<div class="pimgs' + (t.imgs.length > 1 ? ' multi' : '') + '">' + t.imgs.map(function (u) {
+              return '<a href="https://x.com/akibi_n/status/' + t.id + '" target="_blank" rel="noopener"><img src="' + u + '?name=medium" alt="" loading="lazy" referrerpolicy="no-referrer"></a>';
+            }).join('') + '</div>';
+          }
+          return '<div class="tpost"><div class="txt">' + esc(t.text) + '</div>' + ti + '</div>';
+        }).join('') + '</div>';
+    }
+    return '<div class="post"><div class="date">' + p.date + '</div><div class="txt">' + esc(p.text) + '</div>' + imgs + th +
       '<div class="meta">♥ ' + p.likes + ' ／ <a href="https://x.com/akibi_n/status/' + p.id + '" target="_blank" rel="noopener">元の投稿</a></div></div>';
   }).join('');
   document.getElementById('list').innerHTML = html || '<p class="small">見つかりませんでした。</p>';
   document.getElementById('count').textContent = current.length + ' 件';
   document.getElementById('more').style.display = shown < current.length ? '' : 'none';
 }
+
+document.getElementById('list').addEventListener('click', function (e) {
+  if (!e.target.classList.contains('thbtn')) return;
+  var box = e.target.nextElementSibling;
+  var open = box.hidden;
+  box.hidden = !open;
+  e.target.textContent = e.target.textContent.replace(open ? 'ツリーの続き' : 'ツリーを閉じる', open ? 'ツリーを閉じる' : 'ツリーの続き');
+});
 document.getElementById('q').addEventListener('input', function () { render(true); });
 document.getElementById('more').addEventListener('click', function () { render(false); });
 document.querySelectorAll('.tabs button').forEach(function (b) {
