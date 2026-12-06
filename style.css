@@ -175,3 +175,13 @@ header.site .title{ font-weight:600; }
   font-size:2.7em; float:left; line-height:.95; padding:5px 10px 0 0;
   color:var(--rose-deep); font-weight:600;
 }
+
+/* ==== 並べて見る比較表（2026-12-07） ==== */
+.cmp{ margin-top:10px; }
+.cmp-row{ display:grid; grid-template-columns:58px 1fr 1fr; gap:10px; padding:9px 0; border-bottom:1px solid #f3ecec; align-items:start; }
+.cmp-row:last-child{ border-bottom:none; }
+.cmp-row .k{ color:var(--rose-deep); font-size:12px; letter-spacing:.04em; padding-top:2px; }
+.cmp-row .v{ font-size:12.5px; line-height:1.75; }
+.cmp-head{ display:grid; grid-template-columns:58px 1fr 1fr; gap:10px; padding-bottom:6px; border-bottom:1px solid #ecdede; }
+.cmp-head .n{ text-align:center; font-weight:600; letter-spacing:.08em; font-size:13.5px; }
+.cmp-sub{ margin:18px 0 4px; font-weight:600; letter-spacing:.1em; font-size:13px; color:var(--rose-deep); }
