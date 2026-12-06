@@ -212,3 +212,14 @@ h2.sec::first-letter{ font-size:1.55em; color:var(--rose-deep); letter-spacing:0
 @media (prefers-reduced-motion: reduce){
   .mview-back, .mview-box{ animation:none; }
 }
+
+/* ==== Media拡大：余白なし（2026-12-07） ==== */
+.mview-box{ padding:0; overflow:hidden; display:flex; flex-direction:column; }
+.mview-img{ width:100%; height:100%; flex:1 1 auto; min-height:0; object-fit:contain; border-radius:0; background:var(--soft); display:block; }
+.mview-cap{ padding:12px 18px 0; margin-top:0; }
+.mview-linkwrap{ padding:0 18px 18px; margin-top:12px; }
+.mview-close{ position:absolute; top:10px; right:10px; float:none; background:rgba(255,255,255,.9); }
+
+/* ==== 拡大ウィンドウは画像の高さに合わせる（2026-12-07） ==== */
+.mview-box{ bottom:auto; max-height:92svh; }
+.mview-img{ flex:none; height:auto; max-height:calc(92svh - 130px); }
