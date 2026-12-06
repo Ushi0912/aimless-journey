@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 :root{
   --ink:#2b2b2b; --sub:#7a7a7a; --line:#e8e8e8; --bg:#ffffff;
   --soft:#fafafa; --accent:#2b2b2b; --radius:14px;
@@ -162,4 +162,16 @@ input:focus, .searchbox:focus{ outline:none; border-color:var(--rose); box-shado
   .viewer.open, .reader:not([hidden]) .reader-box, .reader:not([hidden]) .reader-back{ animation:none; }
   .card, .work, .grid .cell{ transition:none; }
   .card:hover, .work:hover, .grid .cell:hover{ transform:none; box-shadow:none; }
+}
+
+/* ==== 英字フォントとドロップキャップ（2026-12-07） ==== */
+header.site .title, header.site .tagline, h2.sec, nav.main a, .btn, .tabs button,
+.gate-box h1, .gate-box button, .kw, .reader-head h3, .work h3, .thbtn{
+  font-family:"Cormorant Garamond","Shippori Mincho","Hiragino Mincho ProN",serif;
+}
+h2.sec{ font-weight:600; }
+header.site .title{ font-weight:600; }
+.dc::first-letter{
+  font-size:2.7em; float:left; line-height:.95; padding:5px 10px 0 0;
+  color:var(--rose-deep); font-weight:600;
 }
