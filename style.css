@@ -199,3 +199,16 @@ nav.main a.now{ color:#fff; font-weight:600; }
 /* ==== 見出しの頭文字を大きく（2026-12-07） ==== */
 h2.sec::first-letter{ font-size:1.55em; color:var(--rose-deep); letter-spacing:0; }
 .dc::first-letter{ font-size:inherit; float:none; padding:0; color:inherit; }
+
+/* ==== Mediaの浮動ウィンドウ表示（2026-12-07） ==== */
+.mview{ position:fixed; inset:0; z-index:100; }
+.mview[hidden]{ display:none; }
+.mview-back{ position:absolute; inset:0; background:rgba(43,38,38,.45); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); animation:fadein .35s ease both; }
+.mview-box{ position:absolute; top:4svh; bottom:4svh; left:14px; right:14px; margin:0 auto; max-width:640px; background:#fff; border-radius:18px; box-shadow:0 12px 40px rgba(0,0,0,.25); padding:20px; overflow-y:auto; -webkit-overflow-scrolling:touch; animation:readerin .45s cubic-bezier(.22,.9,.32,1) both; }
+.mview-close{ position:sticky; top:0; float:right; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--soft); color:var(--sub); font-size:17px; line-height:1; cursor:pointer; z-index:2; }
+.mview-img{ width:100%; min-height:300px; border-radius:12px; background-size:contain; background-repeat:no-repeat; background-position:center; background-color:var(--soft); }
+.mview-cap{ margin-top:14px; }
+.mview-linkwrap{ text-align:center; margin-top:16px; }
+@media (prefers-reduced-motion: reduce){
+  .mview-back, .mview-box{ animation:none; }
+}

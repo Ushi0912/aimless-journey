@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=43">
-<script src="common.js?v=43"></script>
+<link rel="stylesheet" href="style.css?v=44">
+<script src="common.js?v=44"></script>
 </head>
 <body>
 <div class="wrap">
@@ -31,8 +31,6 @@
   <div id="sec-illust">
     <p class="small">画像をタップすると大きく表示されます。画像は保存できない仕様になっています。無断転載・無断使用はご遠慮ください。</p>
     <div class="grid" id="grid"></div>
-    <div class="viewer" id="viewer">
-      <div class="big protected" id="big"></div>
       <p id="cap" style="margin-top:12px;"></p>
       <p><a class="btn" id="postlink" href="#" target="_blank" rel="noopener" style="display:none;">解説ポストを見る</a></p>
     </div>
@@ -48,14 +46,22 @@
     <h2 class="sec">テンプレート一覧</h2>
     <p class="small">画像をタップすると大きく表示されます。画像は保存できない仕様になっています。</p>
     <div class="grid" id="tgrid"></div>
-    <div class="viewer" id="tviewer">
-      <div class="big protected" id="tbig"></div>
       <p id="tcap" style="margin-top:12px;"></p>
       <p><a class="btn" id="tpostlink" href="#" target="_blank" rel="noopener" style="display:none;">解説ポストを見る</a></p>
     </div>
   </div>
 
   <footer class="site">© akibi_n</footer>
+  <div class="mview" id="mview" hidden>
+    <div class="mview-back" id="mview-back"></div>
+    <div class="mview-box">
+      <button type="button" class="mview-close" id="mview-close" aria-label="閉じる">×</button>
+      <div class="mview-img protected" id="mbig"></div>
+      <p class="mview-cap" id="mcap"></p>
+      <p class="mview-linkwrap"><a class="btn" id="mpostlink" href="#" target="_blank" rel="noopener" style="display:none;">元の投稿をTwitterで見る</a></p>
+    </div>
+  </div>
+
 </div>
 <script src="media-img-1.js"></script>
 <script src="media-img-2.js"></script>
@@ -145,25 +151,30 @@ function fillGrid(gridId, items) {
     return '<div class="cell protected" data-i="' + i + '" style="background-image:url(' + resolveSrc(it.src) + ')"></div>';
   }).join('');
 }
-function openViewer(items, i, bigId, capId, linkId, viewerId, showLink) {
+function openViewer(items, i, showLink) {
   var it = items[i];
-  document.getElementById(bigId).style.backgroundImage = 'url(' + resolveSrc(it.src) + ')';
-  document.getElementById(capId).textContent = it.cap || '';
-  var link = document.getElementById(linkId);
+  document.getElementById('mbig').style.backgroundImage = 'url(' + resolveSrc(it.src) + ')';
+  document.getElementById('mcap').textContent = it.cap || '';
+  var link = document.getElementById('mpostlink');
   if (showLink && it.post) { link.href = it.post; link.style.display = ''; } else { link.style.display = 'none'; }
-  var v = document.getElementById(viewerId);
-  v.classList.add('open');
-  v.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('mview').hidden = false;
+  document.body.style.overflow = 'hidden';
 }
+function closeViewer() {
+  document.getElementById('mview').hidden = true;
+  document.body.style.overflow = '';
+}
+document.getElementById('mview-back').addEventListener('click', closeViewer);
+document.getElementById('mview-close').addEventListener('click', closeViewer);
 fillGrid('grid', ITEMS);
 fillGrid('tgrid', TEMPLATES);
 document.getElementById('grid').addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
-  openViewer(ITEMS, Number(cell.dataset.i), 'big', 'cap', 'postlink', 'viewer', false);
+  openViewer(ITEMS, Number(cell.dataset.i), false);
 });
 document.getElementById('tgrid').addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
-  openViewer(TEMPLATES, Number(cell.dataset.i), 'tbig', 'tcap', 'tpostlink', 'tviewer', true);
+  openViewer(TEMPLATES, Number(cell.dataset.i), true);
 });
 </script>
 </body>
