@@ -192,3 +192,6 @@ header.site .title{ font-weight:600; }
 nav.main a{ color:var(--ink); font-weight:600; }
 nav.main a.now{ color:#fff; font-weight:600; }
 .btn{ font-weight:600; }
+
+/* ==== SS本文の字下げ（2026-12-07） ==== */
+.reader-body p.ln, .work .body p.ln{ text-indent:1em; }
