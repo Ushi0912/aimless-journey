@@ -11,3 +11,15 @@ document.addEventListener('contextmenu', function (e) {
 document.addEventListener('dragstart', function (e) {
   if (e.target.closest('img, .cell, .big, .protected')) e.preventDefault();
 });
+
+// スクロールでふわっと表示
+document.addEventListener('DOMContentLoaded', function () {
+  var els = document.querySelectorAll('header.site, h2.sec, .wrap > p, .wrap > ul, .card, footer.site');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+  els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+});
