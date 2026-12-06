@@ -119,3 +119,47 @@ p.gap-s{ margin-top:22px; }
 .thread{ margin-top:12px; border-left:1px solid #e3e3e3; padding-left:16px; }
 .tpost{ padding:10px 0; }
 .tpost + .tpost{ border-top:1px dashed #ececec; }
+
+/* ==== 大人可愛い・上品デザイン（2026-12-07） ==== */
+:root{ --rose:#b98a94; --rose-soft:#f6eeee; --rose-deep:#a06a76; }
+::selection{ background:var(--rose-soft); }
+body{ background:#fffdfd; }
+header.site{ position:relative; }
+header.site::before{ content:"⟡"; display:block; color:var(--rose); font-size:13px; letter-spacing:.6em; margin-bottom:10px; animation:fadeup 1s ease both; }
+header.site .title{ animation:fadeup 1s ease .05s both; }
+header.site .tagline{ animation:fadeup 1s ease .12s both; color:var(--rose-deep); }
+h2.sec{ border-bottom:1px solid #eee3e3; }
+h2.sec::after{ color:var(--rose); }
+.card{ transition:transform .45s ease, box-shadow .45s ease, border-color .45s ease; }
+.card:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(160,106,118,.10); border-color:#ecdede; }
+.work{ transition:transform .45s ease, box-shadow .45s ease, border-color .45s ease, background .3s ease; }
+.work:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(160,106,118,.10); border-color:#ecdede; }
+.btn{ transition:all .35s ease; }
+.btn:hover{ border-color:var(--rose); color:var(--rose-deep); background:var(--rose-soft); }
+.btn.solid{ background:var(--rose-deep); border-color:var(--rose-deep); color:#fff; }
+.btn.solid:hover{ background:var(--rose); border-color:var(--rose); color:#fff; }
+.tabs button{ transition:all .35s ease; }
+.tabs button:hover{ border-color:var(--rose); color:var(--rose-deep); }
+.tabs button.now{ background:var(--rose-deep); border-color:var(--rose-deep); }
+nav.main{ box-shadow:0 -6px 24px rgba(160,106,118,.07); border-top:1px solid #f0e4e4; }
+nav.main a{ transition:all .35s ease; }
+nav.main a.now{ background:var(--rose-deep); border-color:var(--rose-deep); }
+.grid .cell{ transition:transform .45s ease, box-shadow .45s ease, opacity .3s ease; }
+.grid .cell:hover{ transform:scale(1.03); box-shadow:0 8px 20px rgba(160,106,118,.16); }
+.viewer.open{ animation:fadeup .6s ease both; }
+.reader:not([hidden]) .reader-box{ animation:readerin .45s cubic-bezier(.22,.9,.32,1) both; }
+.reader:not([hidden]) .reader-back{ animation:fadein .35s ease both; }
+@keyframes readerin{ from{ opacity:0; transform:translateY(16px) scale(.985);} to{ opacity:1; transform:none;} }
+@keyframes fadein{ from{ opacity:0;} to{ opacity:1;} }
+footer.site::before{ color:var(--rose); }
+.thbtn{ transition:all .35s ease; }
+.thbtn:hover{ border-color:var(--rose); color:var(--rose-deep); }
+input:focus, .searchbox:focus{ outline:none; border-color:var(--rose); box-shadow:0 0 0 3px var(--rose-soft); }
+.gate-box button{ background:var(--rose-deep); transition:background .35s ease; }
+.gate-box button:hover{ background:var(--rose); }
+@media (prefers-reduced-motion: reduce){
+  header.site::before, header.site .title, header.site .tagline,
+  .viewer.open, .reader:not([hidden]) .reader-box, .reader:not([hidden]) .reader-back{ animation:none; }
+  .card, .work, .grid .cell{ transition:none; }
+  .card:hover, .work:hover, .grid .cell:hover{ transform:none; box-shadow:none; }
+}
