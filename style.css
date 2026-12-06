@@ -185,3 +185,10 @@ header.site .title{ font-weight:600; }
 .cmp-head{ display:grid; grid-template-columns:58px 1fr 1fr; gap:10px; padding-bottom:6px; border-bottom:1px solid #ecdede; }
 .cmp-head .n{ text-align:center; font-weight:600; letter-spacing:.08em; font-size:13.5px; }
 .cmp-sub{ margin:18px 0 4px; font-weight:600; letter-spacing:.1em; font-size:13px; color:var(--rose-deep); }
+
+/* ==== ボタン可読性（2026-12-07） ==== */
+.tabs button{ color:var(--ink); font-weight:600; }
+.tabs button.now{ color:#fff; font-weight:600; }
+nav.main a{ color:var(--ink); font-weight:600; }
+nav.main a.now{ color:#fff; font-weight:600; }
+.btn{ font-weight:600; }
