@@ -39,7 +39,7 @@ ul.plain li:last-child{ border-bottom:none; }
 .gate-box .note{ color:var(--sub); font-size:12.5px; letter-spacing:.08em; margin:16px 0 26px; }
 .gate-box input{ width:100%; margin-top:30px; padding:13px 14px; border:1px solid var(--line); border-radius:999px; font-size:16px; font-weight:600; text-align:center; background:var(--soft); }
 .gate-box input::placeholder{ color:#c9bcbe; letter-spacing:.06em; font-weight:600; }
-.gate-box button{ width:100%; margin-top:12px; padding:13px; border:none; border-radius:999px; background:var(--ink); color:#fff; font-size:15px; letter-spacing:.1em; }
+.gate-box button{ width:auto; display:inline-block; margin-top:14px; padding:10px 42px; border:none; border-radius:999px; background:var(--ink); color:#fff; font-size:15px; letter-spacing:.1em; }
 .gate-box .err{ color:#c0392b; font-size:13px; min-height:20px; margin-top:10px; }
 /* posts */
 .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
