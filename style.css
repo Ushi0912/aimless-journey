@@ -12,7 +12,7 @@ body{
 a{ color:var(--ink); }
 img{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
 .wrap{ max-width:680px; margin:0 auto; padding:0 20px 160px; }
-header.site{ padding:36px 0 18px; text-align:center; border-bottom:1px solid var(--line); margin-bottom:30px; }
+header.site{ padding:24px 0 14px; text-align:center; border-bottom:1px solid var(--line); margin-bottom:20px; }
 header.site .title{ font-size:22px; letter-spacing:.2em; font-weight:600; }
 header.site .tagline{ color:var(--sub); font-size:12px; letter-spacing:.14em; margin-top:4px; }
 nav.main{ position:fixed; left:0; right:0; bottom:0; z-index:50; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-top:1px solid var(--line); }
@@ -122,7 +122,7 @@ p.gap-s{ margin-top:22px; }
 .tpost + .tpost{ border-top:1px dashed #ececec; }
 
 /* ==== 大人可愛い・上品デザイン（2026-12-07） ==== */
-:root{ --rose:#b98a94; --rose-soft:#f6eeee; --rose-deep:#a06a76; }
+:root{ --rose:#b98a94; --rose-soft:#f6eeee; --rose-deep:#8e4a5b; }
 ::selection{ background:var(--rose-soft); }
 body{ background:#fffdfd; }
 header.site{ position:relative; }
@@ -262,7 +262,7 @@ h2.sec{ text-align:center; }
 /* ==== Characterの名前まわり（2026-12-07） ==== */
 h2.sec.emo::first-letter{ font-size:1em; }
 .char-name{ font-family:"Cormorant Garamond",serif; font-size:20px; letter-spacing:.05em; margin-top:2px; }
-.char-ruby{ font-size:11.5px; color:#a08a90; letter-spacing:.12em; margin-top:3px; }
+.char-ruby{ font-size:11.5px; color:#8f6d77; letter-spacing:.12em; margin-top:3px; }
 
 /* ==== 入口タイトルのイメージカラー（2026-12-07） ==== */
 .c-lui{ color:#7a5c9e; }
@@ -294,3 +294,13 @@ h2.sec.in::after{ animation:sparkle 1s ease both; }
   .char-icon{ animation:none; }
   h2.sec.in::after{ animation:none; }
 }
+
+/* ==== まとめページ化と付箋タブ（2026-12-07） ==== */
+nav.main a{ flex-basis:calc((100% - 8px)/2); }
+#dtabs, #ptabs{ position:sticky; top:8px; z-index:40; background:rgba(255,253,253,.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:10px 8px 8px; border-radius:14px; box-shadow:0 6px 18px rgba(160,106,118,.10); }
+#dtabs button, #ptabs button{ border-radius:10px 10px 6px 6px; border-bottom:3px solid #e8d5d9; background:var(--rose-soft); }
+#dtabs button.now, #ptabs button.now{ background:var(--rose-deep); border-color:var(--rose-deep); border-bottom-color:#7c3e4f; color:#fff; }
+.char-emo{ font-size:15px; margin-top:6px; }
+.theme-note{ font-size:12px; color:#8d8d8d; letter-spacing:.1em; margin-bottom:10px; }
+.ext-note{ font-size:12.5px; color:#8d8d8d; margin-bottom:10px; }
+h2.sec{ font-weight:700; }

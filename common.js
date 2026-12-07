@@ -14,7 +14,7 @@ document.addEventListener('dragstart', function (e) {
 
 // スクロールでふわっと表示
 document.addEventListener('DOMContentLoaded', function () {
-  var els = document.querySelectorAll('header.site, h2.sec, .wrap > p, .wrap > ul, .card, footer.site, .grid .cell');
+  var els = document.querySelectorAll('header.site, h2.sec, .wrap > p, .wrap > ul, .panel > p, .panel > ul, .card, footer.site, .grid .cell');
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
