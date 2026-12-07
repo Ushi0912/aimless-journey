@@ -167,7 +167,7 @@ input:focus, .searchbox:focus{ outline:none; border-color:var(--rose); box-shado
 
 /* ==== 英字フォントとドロップキャップ（2026-12-07） ==== */
 header.site .title, header.site .tagline, h2.sec, nav.main a, .btn, .tabs button,
-.gate-box h1, .gate-box button, .kw, .reader-head h3, .work h3, .thbtn{
+.gate-box h1, .gate-box button, .gate-box input, .gate-box input::placeholder, .kw, .reader-head h3, .work h3, .thbtn{
   font-family:"Cormorant Garamond","Shippori Mincho","Hiragino Mincho ProN",serif;
 }
 h2.sec{ font-weight:600; }
