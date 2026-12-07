@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Short stories — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=71">
-<script src="common.js?v=71"></script>
+<link rel="stylesheet" href="style.css?v=72">
+<script src="common.js?v=72"></script>
 </head>
 <body>
 <div class="wrap">
@@ -60,13 +60,20 @@ function renderWorks(WORKS) {
   Array.prototype.forEach.call(document.querySelectorAll('.work'), function (el) {
     el.addEventListener('click', function () { openReader(+el.getAttribute('data-i')); });
   });
+  var qw = new URLSearchParams(location.search).get('work');
+  if (qw) { for (var k = 0; k < WORKS.length; k++) { if (WORKS[k].title === qw) { openReader(k); break; } } }
 }
 function openReader(i) {
   var w = window.__WORKS[i]; if (!w) return;
   document.getElementById('readerTitle').textContent = w.title;
   document.getElementById('readerMeta').textContent = (w.desc || '') + '  ' + (w.date || '');
   document.getElementById('readerBody').innerHTML = w.body ? fmt(w.body) : '<p class="small">本文は準備中です。</p>';
-  document.getElementById('readerPost').innerHTML = w.post ? '<a class="btn" href="' + w.post + '" target="_blank" rel="noopener">元の投稿を見る</a>' : '';
+  var rp = '';
+  (w.imgs || []).forEach(function (fn, n) {
+    rp += '<a class="btn" href="media.html?img=' + encodeURIComponent(fn) + '">挿絵を見る' + (w.imgs.length > 1 ? '（' + (n + 1) + '）' : '') + '</a>';
+  });
+  if (w.post) rp += '<a class="btn" href="' + w.post + '" target="_blank" rel="noopener">元の投稿を見る</a>';
+  document.getElementById('readerPost').innerHTML = rp;
   document.getElementById('reader').hidden = false;
   document.getElementById('readerScroll').scrollTop = 0;
   document.body.style.overflow = 'hidden';

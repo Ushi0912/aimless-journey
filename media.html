@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=71">
-<script src="common.js?v=71"></script>
+<link rel="stylesheet" href="style.css?v=72">
+<script src="common.js?v=72"></script>
 </head>
 <body>
 <div class="wrap">
@@ -53,7 +53,7 @@
       <button type="button" class="mview-nav prev" id="mprev" aria-label="前へ">‹</button>
       <button type="button" class="mview-nav next" id="mnext" aria-label="次へ">›</button>
       <p class="mview-cap" id="mcap"></p>
-      <p class="mview-linkwrap"><a class="btn" id="mpostlink" href="#" target="_blank" rel="noopener" style="display:none;">解説を読む</a></p>
+      <p class="mview-linkwrap"><a class="btn" id="mpostlink" href="#" target="_blank" rel="noopener" style="display:none;">解説を読む</a><a class="btn" id="mworklink" href="#" style="display:none;">小説を読む</a></p>
     </div>
   </div>
 
@@ -74,14 +74,14 @@ document.getElementById('mtabs').addEventListener('click', function (e) {
   document.getElementById('sec-template').hidden = b.dataset.sec !== 'template';
 });
 var ITEMS = [
-  { src: 'images/media/ill-20251021-01.jpg', cap: '『夜一夜』', post: 'https://x.com/akibi_n/status/1980295294668665334' },
+  { src: 'images/media/ill-20251021-01.jpg', cap: '『夜一夜』', post: 'https://x.com/akibi_n/status/1980295294668665334', work: '夜一夜' },
   { src: 'images/media/ill-20251101-01.jpg', cap: '𝐁𝐫𝐨𝐭𝐡𝐞𝐫🐍 × 𝐒𝐢𝐬𝐭𝐞𝐫🐇', post: 'https://x.com/akibi_n/status/1997682111156003264' },
-  { src: 'images/media/ill-20251106-01.jpg', cap: '『透ける仮面』', post: 'https://x.com/akibi_n/status/1986370075948163313' },
-  { src: 'images/media/ill-20251106-02.jpg', cap: '仮面なし ver.', post: 'https://x.com/akibi_n/status/1986370110190502046' },
+  { src: 'images/media/ill-20251106-01.jpg', cap: '『透ける仮面』', post: 'https://x.com/akibi_n/status/1986370075948163313', work: '透ける仮面' },
+  { src: 'images/media/ill-20251106-02.jpg', cap: '仮面なし ver.', post: 'https://x.com/akibi_n/status/1986370110190502046', work: '透ける仮面' },
   { src: 'images/media/ill-20251211-01.jpg', cap: '☀️🤍︎🔔🐇⋆.·✦ 🐺🐍登場イベの原作ヒロイン衣装で🪄︎︎ (⚠︎︎コテ同)', post: 'https://x.com/akibi_n/status/1999110391490863385' },
   { src: 'images/media/ill-20251224-01.jpg', cap: '🤍𝟐𝟎𝟐𝟓.𝟏𝟐.𝟐𝟒 𝐇𝐚𝐩𝐩𝐲 𝐇𝐨𝐥𝐢𝐝𝐚𝐲𝐬🎄⟡.·', post: 'https://x.com/akibi_n/status/2003480721370022289' },
   { src: 'images/media/ill-20260101-01.jpg', cap: '︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎ ︎…', post: 'https://x.com/akibi_n/status/2006379841017278556' },
-  { src: 'images/media/ill-20260101-02.jpg', cap: '', post: 'https://x.com/akibi_n/status/2052568993333236055' },
+  { src: 'images/media/ill-20260101-02.jpg', cap: '', post: 'https://x.com/akibi_n/status/2052568993333236055', work: '布越しの口付け' },
   { src: 'images/media/ill-20260111-01.jpg', cap: 'コテ同の🐍🐇切り抜きver.なんですけど、本当にこの🐇の気の抜けた微笑みとそれをそっと見つめる🐍の図、やばくないですか……', post: 'https://x.com/akibi_n/status/2010018078302900292' },
   { src: 'images/media/ill-20260115-01.jpg', cap: 'FFさんからいただきました…；； めちゃくちゃ最高の🐍🐇なので見てください…号泣', post: 'https://x.com/akibi_n/status/2011492260446458079' },
   { src: 'images/media/ill-20260115-02.jpg', cap: 'ロゴなしver.', post: 'https://x.com/akibi_n/status/2011494609009197564' },
@@ -91,7 +91,7 @@ var ITEMS = [
   { src: 'images/media/ill-20260310-01.jpg', cap: '𝑳‌𝑶‌𝑽‌𝑬フォロワーさんから頂いた🐍🐇神絵を見てください‼️‼️‼️😭😭本当に良すぎて見る度に脳が溶ける……表情も色…', post: 'https://x.com/akibi_n/status/2031289500723491240' },
   { src: 'images/media/ill-20260311-01.jpg', cap: '大好きなふぉろわーさんから🐍🐇の出会いイラストいただいてしまい、本当にやばいです、助けて…号泣 2人の出会いを読んでくれ…', post: 'https://x.com/akibi_n/status/2031465130001838215' },
   { src: 'images/media/ill-20260405-01.jpg', cap: 'あの、引用元2枚目の🐍を、まさかの描いてくださって、本当にやばいので見てください！！号泣 何これ色気ありすぎる😭😭ちょっ…', post: 'https://x.com/akibi_n/status/2040749499912696302' },
-  { src: 'images/media/ill-20260424-01.jpg', cap: '『夜一夜』', post: 'https://x.com/akibi_n/status/2047364843049791638' },
+  { src: 'images/media/ill-20260424-01.jpg', cap: '『夜一夜』', post: 'https://x.com/akibi_n/status/2047364843049791638', work: '夜一夜' },
   { src: 'images/media/ill-20260509-01.jpg', cap: '好きフォロワーさんが私のバスケ部🐍の投稿見て描いてくださって、あの、ちょっと、やばくて、見てくださいお願いしますみんなも…', post: 'https://x.com/akibi_n/status/2053126128894959744' }
 ];
 var TEMPLATES = [
@@ -129,7 +129,7 @@ function toGroups(items, groupSamePost) {
     var key = it.grp ? 'g:' + it.grp : (groupSamePost && it.post ? 'p:' + it.post : 's:' + idx);
     var last = gs[gs.length - 1];
     if (last && last.key === key) { last.items.push(it); }
-    else { gs.push({ key: key, items: [it], cap: it.cap, post: it.link || it.post }); }
+    else { gs.push({ key: key, items: [it], cap: it.cap, post: it.link || it.post, work: it.work }); }
   });
   return gs;
 }function fillGrid(gridId, groups) {
@@ -152,6 +152,8 @@ function renderViewer() {
   capEl.textContent = g.cap || '';
   var link = document.getElementById('mpostlink');
   if (cur.showLink && g.post) { link.href = g.post; link.style.display = ''; } else { link.style.display = 'none'; }
+  var wlink = document.getElementById('mworklink');
+  if (!cur.showLink && g.work) { wlink.href = 'stories.html?work=' + encodeURIComponent(g.work); wlink.textContent = '『' + g.work + '』を読む'; wlink.style.display = ''; } else { wlink.style.display = 'none'; }
   document.getElementById('mprev').classList.toggle('off', cur.i <= 0);
   document.getElementById('mnext').classList.toggle('off', cur.i >= cur.groups.length - 1);
 }
@@ -189,6 +191,12 @@ document.getElementById('grid').addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
   openViewer(ILLUST_GROUPS, Number(cell.dataset.i), false);
 });
+var qimg = new URLSearchParams(location.search).get('img');
+if (qimg) {
+  for (var gi = 0; gi < ILLUST_GROUPS.length; gi++) {
+    if (ILLUST_GROUPS[gi].items.some(function (it) { return it.src.split('/').pop() === qimg; })) { openViewer(ILLUST_GROUPS, gi, false); break; }
+  }
+}
 document.getElementById('tgrid').addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
   openViewer(TPL_GROUPS, Number(cell.dataset.i), true);
