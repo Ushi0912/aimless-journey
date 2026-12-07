@@ -235,3 +235,6 @@ h2.sec::first-letter{ font-size:1.55em; color:var(--rose-deep); letter-spacing:0
 .mview-nav.prev{ left:8px; }
 .mview-nav.next{ right:8px; }
 .mview-nav.off{ opacity:.22; pointer-events:none; }
+
+.mview-imgs.fit{ overflow-y:hidden; max-height:none; display:flex; align-items:center; justify-content:center; }
+.mview-imgs.fit .mview-img{ width:auto; max-width:100%; max-height:calc(92svh - 36px); }

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=56">
-<script src="common.js?v=56"></script>
+<link rel="stylesheet" href="style.css?v=57">
+<script src="common.js?v=57"></script>
 </head>
 <body>
 <div class="wrap">
@@ -114,11 +114,11 @@ var TEMPLATES = [
   { src: 'images/media/tpl-20260228-01.jpg', cap: '【 Fügung (天の配剤) 】', post: 'https://x.com/akibi_n/status/2027458765608611921', grp: 'g20260228', link: 'https://x.com/akibi_n/status/2027458776266379513' },
   { src: 'images/media/tpl-20260228-02.jpg', cap: '解説✍🏻⋆˙⟡', post: 'https://x.com/akibi_n/status/2027458776266379513', grp: 'g20260228' },
   { src: 'images/media/tpl-20260302-01.jpg', cap: '·.⟡💍 𝐖𝐞𝐝𝐝𝐢𝐧𝐠 𝐓𝐞𝐦𝐩𝐥𝐚𝐭𝐞 𝟐𝟎𝟐𝟔 💐⟡.·', post: 'https://x.com/akibi_n/status/2028436507116392726' },
+  { src: 'images/media/tpl-20260303-01.jpg', cap: '🗣︎ 𝐃𝐈𝐀𝐋𝐎𝐆𝐔𝐄 𝐒𝐇𝐄𝐄𝐓 💬 🐇⋆˙⟡', post: 'https://x.com/akibi_n/status/2028551507785007259' },
   { src: 'images/media/tpl-20260304-01.jpg', cap: '🗣︎ 𝐃𝐈𝐀𝐋𝐎𝐆𝐔𝐄 𝐒𝐇𝐄𝐄𝐓 💬 🐍⋆˙⟡', post: 'https://x.com/akibi_n/status/2029148700464038313' },
   { src: 'images/media/tpl-20260418-01.jpg', cap: '深層心理マトリクス𓂃✍︎', post: 'https://x.com/akibi_n/status/2045191318318805472', grp: 'g20260418', link: 'https://x.com/akibi_n/status/2045191560527319210' },
   { src: 'images/media/tpl-20260418-02.jpg', cap: '解説✍🏻', post: 'https://x.com/akibi_n/status/2045191560527319210', grp: 'g20260418' },
-  { src: 'images/media/tpl-20260506-01.jpg', cap: '📷 𝐔𝐬𝐠𝐫𝐚𝐦 💭 ̖́-', post: 'https://x.com/akibi_n/status/2051913017475153941' },
-  { src: 'images/media/tpl-20260923-01.jpg', cap: '眠れないからひとりすごろくやるぞ〜❣️🐍🐇', post: 'https://x.com/akibi_n/status/2102478923766673430' }
+  { src: 'images/media/tpl-20260506-01.jpg', cap: '📷 𝐔𝐬𝐠𝐫𝐚𝐦 💭 ̖́-', post: 'https://x.com/akibi_n/status/2051913017475153941' }
 ];
 function resolveSrc(src) {
   var fn = src.split('/').pop();
@@ -147,7 +147,10 @@ function renderViewer() {
   var box = document.getElementById('mimgs');
   box.innerHTML = g.items.map(function (it) { return '<img class="mview-img protected" src="' + resolveSrc(it.src) + '" alt="">'; }).join('');
   box.scrollTop = 0;
-  document.getElementById('mcap').textContent = g.cap || '';
+  box.classList.toggle('fit', !cur.showLink);
+  var capEl = document.getElementById('mcap');
+  capEl.style.display = cur.showLink ? '' : 'none';
+  capEl.textContent = g.cap || '';
   var link = document.getElementById('mpostlink');
   if (cur.showLink && g.post) { link.href = g.post; link.style.display = ''; } else { link.style.display = 'none'; }
   document.getElementById('mprev').classList.toggle('off', cur.i <= 0);
