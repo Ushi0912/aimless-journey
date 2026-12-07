@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=97">
-<script src="common.js?v=97"></script>
+<link rel="stylesheet" href="style.css?v=98">
+<script src="common.js?v=98"></script>
 </head>
 <body>
 <div class="wrap">
@@ -42,6 +42,7 @@
     <div class="mview-box">
       <button type="button" class="mview-close" id="mview-close" aria-label="閉じる">×</button>
       <div class="mview-imgs" id="mimgs"></div>
+      <span class="mview-count" id="mcount" hidden></span>
       <button type="button" class="mview-nav prev" id="mprev" aria-label="前へ">‹</button>
       <button type="button" class="mview-nav next" id="mnext" aria-label="次へ">›</button>
       <p class="mview-cap" id="mcap"></p>
@@ -147,6 +148,8 @@ function renderViewer() {
   if (cur.showLink && g.post) { link.href = g.post; link.style.display = ''; } else { link.style.display = 'none'; }
   var wlink = document.getElementById('mworklink');
   if (!cur.showLink && g.work) { wlink.href = 'stories.html?work=' + encodeURIComponent(g.work); wlink.textContent = '『' + g.work + '』を読む'; wlink.style.display = ''; } else { wlink.style.display = 'none'; }
+  var cnt = document.getElementById('mcount');
+  if (g.items.length > 1) { cnt.hidden = false; cnt.textContent = '1 / ' + g.items.length; } else { cnt.hidden = true; }
   document.getElementById('mprev').classList.toggle('off', cur.i <= 0);
   document.getElementById('mnext').classList.toggle('off', cur.i >= cur.groups.length - 1);
 }
@@ -165,6 +168,14 @@ function closeViewer() {
   document.getElementById('mview').hidden = true;
   document.body.style.overflow = '';
 }
+document.getElementById('mimgs').addEventListener('scroll', function () {
+  var g = cur.groups[cur.i]; if (!g || g.items.length < 2) return;
+  var box = document.getElementById('mimgs');
+  var imgs = box.querySelectorAll('img');
+  var idx = 0;
+  for (var k = 0; k < imgs.length; k++) { if (imgs[k].offsetTop - box.offsetTop <= box.scrollTop + 40) idx = k; }
+  document.getElementById('mcount').textContent = (idx + 1) + ' / ' + g.items.length;
+}, { passive: true });
 document.getElementById('mview-back').addEventListener('click', closeViewer);
 document.getElementById('mview-close').addEventListener('click', closeViewer);
 document.getElementById('mprev').addEventListener('click', function () { stepViewer(-1); });
