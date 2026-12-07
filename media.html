@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=55">
-<script src="common.js?v=55"></script>
+<link rel="stylesheet" href="style.css?v=56">
+<script src="common.js?v=56"></script>
 </head>
 <body>
 <div class="wrap">
@@ -111,12 +111,12 @@ var TEMPLATES = [
   { src: 'images/media/tpl-20260217-01.jpg', cap: '【どこまで許せる？】', post: 'https://x.com/akibi_n/status/2023546191066300587' },
   { src: 'images/media/tpl-20260221-01.jpg', cap: '︎♥︎恋愛事情テンプレ♥︎', post: 'https://x.com/akibi_n/status/2024868864216162347' },
   { src: 'images/media/tpl-20260222-01.jpg', cap: '【猫になったあなた】', post: 'https://x.com/akibi_n/status/2025516611336372663' },
-  { src: 'images/media/tpl-20260228-01.jpg', cap: '【 Fügung (天の配剤) 】', post: 'https://x.com/akibi_n/status/2027458765608611921' },
-  { src: 'images/media/tpl-20260228-02.jpg', cap: '解説✍🏻⋆˙⟡', post: 'https://x.com/akibi_n/status/2027458776266379513' },
+  { src: 'images/media/tpl-20260228-01.jpg', cap: '【 Fügung (天の配剤) 】', post: 'https://x.com/akibi_n/status/2027458765608611921', grp: 'g20260228', link: 'https://x.com/akibi_n/status/2027458776266379513' },
+  { src: 'images/media/tpl-20260228-02.jpg', cap: '解説✍🏻⋆˙⟡', post: 'https://x.com/akibi_n/status/2027458776266379513', grp: 'g20260228' },
   { src: 'images/media/tpl-20260302-01.jpg', cap: '·.⟡💍 𝐖𝐞𝐝𝐝𝐢𝐧𝐠 𝐓𝐞𝐦𝐩𝐥𝐚𝐭𝐞 𝟐𝟎𝟐𝟔 💐⟡.·', post: 'https://x.com/akibi_n/status/2028436507116392726' },
   { src: 'images/media/tpl-20260304-01.jpg', cap: '🗣︎ 𝐃𝐈𝐀𝐋𝐎𝐆𝐔𝐄 𝐒𝐇𝐄𝐄𝐓 💬 🐍⋆˙⟡', post: 'https://x.com/akibi_n/status/2029148700464038313' },
-  { src: 'images/media/tpl-20260418-01.jpg', cap: '深層心理マトリクス𓂃✍︎', post: 'https://x.com/akibi_n/status/2045191318318805472' },
-  { src: 'images/media/tpl-20260418-02.jpg', cap: '解説✍🏻', post: 'https://x.com/akibi_n/status/2045191560527319210' },
+  { src: 'images/media/tpl-20260418-01.jpg', cap: '深層心理マトリクス𓂃✍︎', post: 'https://x.com/akibi_n/status/2045191318318805472', grp: 'g20260418', link: 'https://x.com/akibi_n/status/2045191560527319210' },
+  { src: 'images/media/tpl-20260418-02.jpg', cap: '解説✍🏻', post: 'https://x.com/akibi_n/status/2045191560527319210', grp: 'g20260418' },
   { src: 'images/media/tpl-20260506-01.jpg', cap: '📷 𝐔𝐬𝐠𝐫𝐚𝐦 💭 ̖́-', post: 'https://x.com/akibi_n/status/2051913017475153941' },
   { src: 'images/media/tpl-20260923-01.jpg', cap: '眠れないからひとりすごろくやるぞ〜❣️🐍🐇', post: 'https://x.com/akibi_n/status/2102478923766673430' }
 ];
@@ -126,14 +126,14 @@ function resolveSrc(src) {
 }
 function toGroups(items, groupSamePost) {
   var gs = [];
-  items.forEach(function (it) {
+  items.forEach(function (it, idx) {
+    var key = it.grp ? 'g:' + it.grp : (groupSamePost && it.post ? 'p:' + it.post : 's:' + idx);
     var last = gs[gs.length - 1];
-    if (groupSamePost && last && last.post && it.post && last.post === it.post) { last.items.push(it); }
-    else { gs.push({ items: [it], cap: it.cap, post: it.post }); }
+    if (last && last.key === key) { last.items.push(it); }
+    else { gs.push({ key: key, items: [it], cap: it.cap, post: it.link || it.post }); }
   });
   return gs;
-}
-function fillGrid(gridId, groups) {
+}function fillGrid(gridId, groups) {
   var grid = document.getElementById(gridId);
   if (!groups.length) { grid.innerHTML = '<p class="small">画像は準備中です。</p>'; return; }
   grid.innerHTML = groups.map(function (g, i) {
