@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Short stories — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=74">
-<script src="common.js?v=74"></script>
+<link rel="stylesheet" href="style.css?v=75">
+<script src="common.js?v=75"></script>
 </head>
 <body>
 <div class="wrap">
@@ -35,6 +35,8 @@
       <div><h3 id="readerTitle"></h3><div class="reader-meta" id="readerMeta"></div></div>
       <button class="reader-close" onclick="closeReader()" aria-label="閉じる">×</button>
     </div>
+    <button type="button" class="mview-nav prev" id="rprev" aria-label="前の作品">‹</button>
+    <button type="button" class="mview-nav next" id="rnext" aria-label="次の作品">›</button>
     <div class="reader-scroll" id="readerScroll">
       <div class="reader-body" id="readerBody"></div>
       <div class="reader-post" id="readerPost"></div>
@@ -65,6 +67,9 @@ function renderWorks(WORKS) {
 }
 function openReader(i) {
   var w = window.__WORKS[i]; if (!w) return;
+  window.__cur = i;
+  document.getElementById('rprev').classList.toggle('off', i <= 0);
+  document.getElementById('rnext').classList.toggle('off', i >= window.__WORKS.length - 1);
   document.getElementById('readerTitle').textContent = w.title;
   document.getElementById('readerMeta').textContent = (w.desc || '') + '  ' + (w.date || '');
   document.getElementById('readerBody').innerHTML = w.body ? fmt(w.body) : '<p class="small">本文は準備中です。</p>';
@@ -78,6 +83,21 @@ function openReader(i) {
   document.getElementById('readerScroll').scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
+function stepWork(d) {
+  var n = (window.__cur || 0) + d;
+  if (n < 0 || n >= window.__WORKS.length) return;
+  openReader(n);
+}
+document.getElementById('rprev').addEventListener('click', function () { stepWork(-1); });
+document.getElementById('rnext').addEventListener('click', function () { stepWork(1); });
+var rTouchX = null;
+var rbox = document.querySelector('.reader-box');
+rbox.addEventListener('touchstart', function (e) { rTouchX = e.changedTouches[0].clientX; }, { passive: true });
+rbox.addEventListener('touchend', function (e) {
+  if (rTouchX === null) return;
+  var dx = e.changedTouches[0].clientX - rTouchX; rTouchX = null;
+  if (Math.abs(dx) > 42) stepWork(dx < 0 ? 1 : -1);
+}, { passive: true });
 function closeReader() {
   document.getElementById('reader').hidden = true;
   document.body.style.overflow = '';
