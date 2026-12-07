@@ -241,3 +241,6 @@ h2.sec::first-letter{ font-size:1.55em; color:var(--rose-deep); letter-spacing:0
 
 /* ==== Mediaの見出しを中央に（2026-12-07） ==== */
 .mhead{ text-align:center; }
+
+/* ==== 見出しを全て中央寄せに（2026-12-07） ==== */
+h2.sec{ text-align:center; }
