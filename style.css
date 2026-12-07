@@ -244,3 +244,6 @@ h2.sec::first-letter{ font-size:1.55em; color:var(--rose-deep); letter-spacing:0
 
 /* ==== 見出しを全て中央寄せに（2026-12-07） ==== */
 h2.sec{ text-align:center; }
+
+/* ==== 小見出しラベルの強調（2026-12-07） ==== */
+.sub-label{ font-family:"Cormorant Garamond","Shippori Mincho","Hiragino Mincho ProN",serif; font-weight:600; color:var(--rose-deep); letter-spacing:.14em; font-size:15px; }
