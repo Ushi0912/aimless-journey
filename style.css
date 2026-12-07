@@ -195,7 +195,6 @@ nav.main a.now{ color:#fff; font-weight:600; }
 .btn{ font-weight:600; }
 
 /* ==== SS本文の字下げ（2026-12-07） ==== */
-.reader-body p.ln, .work .body p.ln{ text-indent:1em; }
 
 /* ==== 見出しの頭文字を大きく（2026-12-07） ==== */
 h2.sec::first-letter{ font-size:1.55em; color:var(--rose-deep); letter-spacing:0; }

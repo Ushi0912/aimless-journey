@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Short stories — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=89">
-<script src="common.js?v=89"></script>
+<link rel="stylesheet" href="style.css?v=90">
+<script src="common.js?v=90"></script>
 </head>
 <body>
 <div class="wrap">
@@ -77,7 +77,7 @@ function openReader(i) {
   (w.imgs || []).forEach(function (fn, n) {
     rp += '<a class="btn" href="media.html?img=' + encodeURIComponent(fn) + '">挿絵を見る' + (w.imgs.length > 1 ? '（' + (n + 1) + '）' : '') + '</a>';
   });
-  if (w.post) rp += '<a class="btn" href="' + w.post + '" target="_blank" rel="noopener">元の投稿を見る</a>';
+  if (w.post) rp += '<a class="btn" href="' + w.post + '" target="_blank" rel="noopener">Twitterで見る</a>';
   document.getElementById('readerPost').innerHTML = rp;
   document.getElementById('reader').hidden = false;
   document.getElementById('readerScroll').scrollTop = 0;
