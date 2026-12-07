@@ -18,8 +18,16 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      if (en.isIntersecting) {
+        en.target.classList.add('in'); io.unobserve(en.target);
+        setTimeout(function () { en.target.style.transitionDelay = ''; }, 1000);
+      }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
   els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+  document.querySelectorAll('.grid').forEach(function (g) {
+    g.querySelectorAll('.cell').forEach(function (c, i) {
+      c.style.transitionDelay = Math.min(i, 11) * 45 + 'ms';
+    });
+  });
 });
