@@ -259,3 +259,8 @@ h2.sec{ text-align:center; }
 /* ==== Characterの丸アイコン（2026-12-07） ==== */
 .char-icon{ width:118px; height:118px; margin:24px auto 16px; border-radius:50%; padding:5px; background:#fff; border:1px solid var(--rose); outline:1px solid #eee3e3; outline-offset:4px; box-shadow:0 10px 24px rgba(160,106,118,.18); }
 .char-icon img{ width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+
+/* ==== Characterの名前まわり（2026-12-07） ==== */
+h2.sec.emo::first-letter{ font-size:1em; }
+.char-name{ font-family:"Cormorant Garamond",serif; font-size:20px; letter-spacing:.05em; margin-top:2px; }
+.char-ruby{ font-size:11.5px; color:#a08a90; letter-spacing:.12em; margin-top:3px; }
