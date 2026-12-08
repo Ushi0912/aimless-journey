@@ -31,3 +31,52 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+/* ===== BGM（甘茶の音楽工房） ===== */
+(function () {
+  var audio = new Audio();
+  audio.src = window.BGM_B64 ? 'data:audio/mpeg;base64,' + window.BGM_B64 : 'bgm.mp3';
+  audio.loop = true;
+  audio.preload = 'auto';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'bgm-btn';
+  btn.setAttribute('aria-label', 'BGMのオン・オフ');
+  btn.textContent = '♪';
+  document.body.appendChild(btn);
+  var style = document.createElement('style');
+  style.textContent = '#bgm-btn{ position:fixed; top:12px; right:12px; z-index:80; width:40px; height:40px; border-radius:50%; border:1px solid #eedfe2; background:rgba(255,255,255,.92); color:#b08a94; font-size:17px; line-height:1; cursor:pointer; box-shadow:0 3px 10px rgba(160,106,118,.14); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }'
+    + '#bgm-btn.on{ background:var(--rose-soft,#f6eeee); color:var(--rose-deep,#8e4a5b); border-color:var(--rose,#b98a94); }'
+    + '.bgm-credit{ display:block; margin-top:6px; font-size:10.5px; color:#b9a3a8; letter-spacing:.05em; }';
+  document.head.appendChild(style);
+  var foot = document.querySelector('footer.site');
+  if (foot && !foot.querySelector('.bgm-credit')) {
+    var cr = document.createElement('span');
+    cr.className = 'bgm-credit';
+    cr.textContent = 'BGM： 甘茶の音楽工房';
+    foot.appendChild(cr);
+  }
+  function reflect() { btn.classList.toggle('on', !audio.paused); }
+  function tryPlay() {
+    var pos = parseFloat(sessionStorage.getItem('bgm-pos') || '0');
+    if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+    reflect();
+  }
+  btn.addEventListener('click', function () {
+    if (audio.paused) { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
+    else { audio.pause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
+  });
+  audio.addEventListener('play', reflect);
+  audio.addEventListener('pause', reflect);
+  setInterval(function () { if (!audio.paused) sessionStorage.setItem('bgm-pos', String(audio.currentTime)); }, 1000);
+  window.addEventListener('pagehide', function () { sessionStorage.setItem('bgm-pos', String(audio.currentTime)); });
+  if (sessionStorage.getItem('bgm') === 'on') {
+    tryPlay();
+    if (audio.paused) {
+      var kick = function () { tryPlay(); document.removeEventListener('pointerdown', kick); };
+      document.addEventListener('pointerdown', kick);
+    }
+  }
+})();
