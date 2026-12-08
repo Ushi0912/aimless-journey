@@ -35,6 +35,15 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ===== BGM（甘茶の音楽工房） ===== */
 (function () {
   function init() {
+    var foot0 = document.querySelector('footer.site');
+    if (foot0 && !foot0.querySelector('.bgm-credit')) {
+      var cr0 = document.createElement('span');
+      cr0.className = 'bgm-credit';
+      cr0.textContent = 'BGM： 甘茶の音楽工房';
+      cr0.style.cssText = 'display:block;margin-top:6px;font-size:10.5px;color:#b9a3a8;letter-spacing:.05em;';
+      foot0.appendChild(cr0);
+    }
+    if (window.self !== window.top) return;
     var audio = new Audio();
     audio.loop = true;
     audio.preload = 'auto';

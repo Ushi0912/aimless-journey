@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aimless journey</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#fffdfd; }
+  #wrap { position:fixed; inset:0; overflow:hidden; }
+  #frame { width:100%; height:100%; border:0; display:block; }
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="frame" src="home.html" title="Aimless journey"></iframe></div>
+<script src="bgm-data-1.js"></script>
+<script src="bgm-data-2.js"></script>
+<script>
+if (sessionStorage.getItem('entered') !== 'yes') { location.replace('index.html'); }
+/* ===== BGM（甘茶の音楽工房） ===== */
+(function () {
+  var audio = new Audio();
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.src = window.BGM_B64 ? 'data:audio/mpeg;base64,' + window.BGM_B64 : 'bgm.mp3';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'bgm-btn';
+  btn.setAttribute('aria-label', 'BGMのオン・オフ');
+  btn.textContent = '♪';
+  document.body.appendChild(btn);
+  var style = document.createElement('style');
+  style.textContent = '#bgm-btn{ position:fixed; top:12px; right:12px; z-index:80; width:40px; height:40px; border-radius:50%; border:1px solid #eedfe2; background:rgba(255,255,255,.92); color:#b08a94; font-size:17px; line-height:1; cursor:pointer; box-shadow:0 3px 10px rgba(160,106,118,.14); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }'
+    + '#bgm-btn.on{ background:#f6eeee; color:#8e4a5b; border-color:#b98a94; }';
+  document.head.appendChild(style);
+  function reflect() { btn.classList.toggle('on', !audio.paused); }
+  function savePos() { try { sessionStorage.setItem('bgm-pos', String(audio.currentTime)); } catch (e) {} }
+  function seekSaved() {
+    var pos = parseFloat(sessionStorage.getItem('bgm-pos') || '0');
+    if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
+  }
+  var BASE_VOL = 0.6;
+  function fadeIn() {
+    audio.volume = 0;
+    var t = setInterval(function () {
+      audio.volume = Math.min(BASE_VOL, audio.volume + 0.08);
+      if (audio.volume >= BASE_VOL) clearInterval(t);
+    }, 80);
+  }
+  function tryPlay() {
+    if (audio.readyState >= 1) seekSaved();
+    else audio.addEventListener('loadedmetadata', seekSaved, { once: true });
+    var p = audio.play();
+    if (p && p.then) p.then(fadeIn).catch(function () {});
+    reflect();
+  }
+  btn.addEventListener('click', function () {
+    if (audio.paused) { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
+    else { audio.pause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
+  });
+  audio.addEventListener('play', reflect);
+  audio.addEventListener('pause', reflect);
+  setInterval(function () { if (!audio.paused) savePos(); }, 500);
+  window.addEventListener('pagehide', savePos);
+  if (sessionStorage.getItem('bgm') !== 'off') {
+    sessionStorage.setItem('bgm', 'on');
+    tryPlay();
+    var kick = function () {
+      if (audio.paused && sessionStorage.getItem('bgm') !== 'off') tryPlay();
+      document.removeEventListener('pointerdown', kick);
+    };
+    document.addEventListener('pointerdown', kick);
+    document.getElementById('frame').addEventListener('load', function () {
+      try {
+        var iw = document.getElementById('frame').contentWindow;
+        iw.document.addEventListener('pointerdown', kick);
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
