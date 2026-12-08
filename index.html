@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=102">
+<link rel="stylesheet" href="style.css?v=103">
 </head>
 <body>
 <div class="gate">
@@ -16,6 +16,8 @@
     <p class="err" id="err"></p>
   </div>
 </div>
+<script src="bgm-data-1.js"></script>
+<script src="bgm-data-2.js"></script>
 <script>
 var PASSWORD_HASH = "005c5b83e3d9b7da6103f819764dc9054d4545c4e9dad2e6955ad027b4492d9d";
 async function sha256(text) {
@@ -26,6 +28,19 @@ async function enter() {
   var v = document.getElementById('pw').value;
   if (await sha256(v) === PASSWORD_HASH) {
     sessionStorage.setItem('entered', 'yes');
+    if (sessionStorage.getItem('bgm') !== 'off') {
+      sessionStorage.setItem('bgm', 'on');
+      try {
+        var ga = new Audio();
+        ga.loop = true;
+        ga.volume = 0.6;
+        ga.src = window.BGM_B64 ? 'data:audio/mpeg;base64,' + window.BGM_B64 : 'bgm.mp3';
+        var gsave = function () { try { sessionStorage.setItem('bgm-pos', String(ga.currentTime)); } catch (e) {} };
+        setInterval(gsave, 300);
+        window.addEventListener('pagehide', gsave);
+        ga.play().catch(function () {});
+      } catch (e) {}
+    }
     location.href = 'home.html';
   } else {
     document.getElementById('err').textContent = 'パスワードが違います。';

@@ -87,10 +87,11 @@ document.addEventListener('DOMContentLoaded', function () {
     setInterval(function () { if (!audio.paused) savePos(); }, 500);
     window.addEventListener('pagehide', savePos);
     document.addEventListener('visibilitychange', function () { if (document.hidden) savePos(); });
-    if (sessionStorage.getItem('bgm') === 'on') {
+    if (sessionStorage.getItem('bgm') !== 'off') {
+      sessionStorage.setItem('bgm', 'on');
       tryPlay();
       var kick = function () {
-        if (audio.paused && sessionStorage.getItem('bgm') === 'on') tryPlay();
+        if (audio.paused && sessionStorage.getItem('bgm') !== 'off') tryPlay();
         document.removeEventListener('pointerdown', kick);
       };
       document.addEventListener('pointerdown', kick);
