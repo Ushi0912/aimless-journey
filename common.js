@@ -63,11 +63,12 @@ document.addEventListener('DOMContentLoaded', function () {
       var pos = parseFloat(sessionStorage.getItem('bgm-pos') || '0');
       if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
     }
+    var BASE_VOL = 0.6;
     function fadeIn() {
       audio.volume = 0;
       var t = setInterval(function () {
-        audio.volume = Math.min(1, audio.volume + 0.12);
-        if (audio.volume >= 1) clearInterval(t);
+        audio.volume = Math.min(BASE_VOL, audio.volume + 0.08);
+        if (audio.volume >= BASE_VOL) clearInterval(t);
       }, 80);
     }
     function tryPlay() {
