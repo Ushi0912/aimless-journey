@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=115">
+<link rel="stylesheet" href="style.css?v=116">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -40,12 +40,22 @@ function seekSaved() {
   var pos = parseFloat(sessionStorage.getItem('bgm-pos') || '0');
   if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
 }
+var fadeTimer = null;
 function fadeIn() {
+  if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
   audio.volume = 0;
-  var t = setInterval(function () {
+  fadeTimer = setInterval(function () {
     audio.volume = Math.min(BASE_VOL, audio.volume + 0.08);
-    if (audio.volume >= BASE_VOL) clearInterval(t);
+    if (audio.volume >= BASE_VOL) { clearInterval(fadeTimer); fadeTimer = null; }
   }, 80);
+}
+function fadeOutPause() {
+  if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+  if (audio.paused) return;
+  fadeTimer = setInterval(function () {
+    audio.volume = Math.max(0, audio.volume - 0.09);
+    if (audio.volume <= 0) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = BASE_VOL; }
+  }, 70);
 }
 function tryPlay() {
   var wasPaused = audio.paused;
@@ -71,7 +81,7 @@ function initPlayer() {
   function reflect() { btn.classList.toggle('on', !audio.paused); }
   btn.addEventListener('click', function () {
     if (audio.paused) { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
-    else { audio.pause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
+    else { fadeOutPause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
   });
   audio.addEventListener('play', reflect);
   audio.addEventListener('pause', reflect);
@@ -82,7 +92,7 @@ function initPlayer() {
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       hiddenWasPlaying = !audio.paused;
-      if (!audio.paused) { audio.pause(); savePos(); }
+      if (!audio.paused) { fadeOutPause(); savePos(); }
     } else if (hiddenWasPlaying && sessionStorage.getItem('bgm') !== 'off') {
       tryPlay();
     }

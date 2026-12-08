@@ -73,12 +73,22 @@ document.addEventListener('DOMContentLoaded', function () {
       if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
     }
     var BASE_VOL = 0.6;
+    var fadeTimer = null;
     function fadeIn() {
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
       audio.volume = 0;
-      var t = setInterval(function () {
+      fadeTimer = setInterval(function () {
         audio.volume = Math.min(BASE_VOL, audio.volume + 0.08);
-        if (audio.volume >= BASE_VOL) clearInterval(t);
+        if (audio.volume >= BASE_VOL) { clearInterval(fadeTimer); fadeTimer = null; }
       }, 80);
+    }
+    function fadeOutPause() {
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+      if (audio.paused) return;
+      fadeTimer = setInterval(function () {
+        audio.volume = Math.max(0, audio.volume - 0.09);
+        if (audio.volume <= 0) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = BASE_VOL; }
+      }, 70);
     }
     function tryPlay() {
       if (audio.readyState >= 1) seekSaved();
@@ -89,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     btn.addEventListener('click', function () {
       if (audio.paused) { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
-      else { audio.pause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
+      else { fadeOutPause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
     });
     audio.addEventListener('play', reflect);
     audio.addEventListener('pause', reflect);
@@ -99,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         hiddenWasPlaying = !audio.paused;
-        if (!audio.paused) { audio.pause(); savePos(); }
+        if (!audio.paused) { fadeOutPause(); savePos(); }
       } else if (hiddenWasPlaying && sessionStorage.getItem('bgm') !== 'off') {
         tryPlay();
       }
