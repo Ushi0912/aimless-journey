@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=111">
+<link rel="stylesheet" href="style.css?v=112">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -103,7 +103,7 @@ function showShell() {
   document.querySelector('.gate').style.display = 'none';
   document.getElementById('wrap').style.display = 'block';
   var fr = document.getElementById('frame');
-  if (!fr.getAttribute('src')) fr.src = 'home.html';
+  if (!fr.getAttribute('src')) { var lp = null; try { lp = sessionStorage.getItem('last-page'); } catch (e) {} fr.src = lp || 'home.html'; }
   initPlayer();
 }
 async function sha256(text) {
@@ -129,6 +129,25 @@ async function enter() {
 document.getElementById('go').addEventListener('click', enter);
 document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') enter(); });
 if (sessionStorage.getItem('entered') === 'yes') showShell();
+/* ===== 見ていたページを覚えて、リロード時に戻す ===== */
+(function () {
+  var fr = document.getElementById('frame');
+  function current() {
+    try {
+      var loc = fr.contentWindow.location;
+      var name = loc.pathname.split('/').pop();
+      if (!name || name === 'index.html' || name === 'app.html') return null;
+      return name + loc.search + loc.hash;
+    } catch (e) { return null; }
+  }
+  function save() { var c = current(); if (c) { try { sessionStorage.setItem('last-page', c); } catch (e) {} } }
+  fr.addEventListener('load', save);
+  setInterval(save, 1000);
+  var last = null;
+  try { last = sessionStorage.getItem('last-page'); } catch (e) {}
+  if (last && !fr.getAttribute('src') && sessionStorage.getItem('entered') === 'yes') fr.src = last;
+})();
+
 </script>
 </body>
 </html>

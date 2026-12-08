@@ -12,11 +12,31 @@
 </style>
 </head>
 <body>
-<div id="wrap"><iframe id="frame" src="home.html" title="Aimless journey"></iframe></div>
+<div id="wrap"><iframe id="frame" title="Aimless journey"></iframe></div>
 <script src="bgm-data-1.js"></script>
 <script src="bgm-data-2.js"></script>
 <script>
 if (sessionStorage.getItem('entered') !== 'yes') { location.replace('index.html'); }
+/* ===== 見ていたページを覚えて、リロード時に戻す ===== */
+(function () {
+  var fr = document.getElementById('frame');
+  function current() {
+    try {
+      var loc = fr.contentWindow.location;
+      var name = loc.pathname.split('/').pop();
+      if (!name || name === 'index.html' || name === 'app.html') return null;
+      return name + loc.search + loc.hash;
+    } catch (e) { return null; }
+  }
+  function save() { var c = current(); if (c) { try { sessionStorage.setItem('last-page', c); } catch (e) {} } }
+  fr.addEventListener('load', save);
+  setInterval(save, 1000);
+  var last = null;
+  try { last = sessionStorage.getItem('last-page'); } catch (e) {}
+  if (last && !fr.getAttribute('src')) fr.src = last;
+})();
+
+(function () { var fr = document.getElementById('frame'); if (!fr.getAttribute('src')) fr.src = 'home.html'; })();
 /* ===== BGM（甘茶の音楽工房） ===== */
 (function () {
   var audio = new Audio();
