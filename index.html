@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=104">
+<link rel="stylesheet" href="style.css?v=105">
+<style>
+  #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
+  #frame { width:100%; height:100%; border:0; display:block; }
+</style>
 </head>
 <body>
 <div class="gate">
@@ -16,38 +20,106 @@
     <p class="err" id="err"></p>
   </div>
 </div>
+<div id="wrap"><iframe id="frame" title="Aimless journey"></iframe></div>
 <script src="bgm-data-1.js"></script>
 <script src="bgm-data-2.js"></script>
 <script>
 var PASSWORD_HASH = "005c5b83e3d9b7da6103f819764dc9054d4545c4e9dad2e6955ad027b4492d9d";
+var audio = null;
+var playerReady = false;
+var BASE_VOL = 0.6;
+function makeAudio() {
+  var a = new Audio();
+  a.loop = true;
+  a.preload = 'auto';
+  a.src = window.BGM_B64 ? 'data:audio/mpeg;base64,' + window.BGM_B64 : 'bgm.mp3';
+  return a;
+}
+function savePos() { if (audio) { try { sessionStorage.setItem('bgm-pos', String(audio.currentTime)); } catch (e) {} } }
+function seekSaved() {
+  var pos = parseFloat(sessionStorage.getItem('bgm-pos') || '0');
+  if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
+}
+function fadeIn() {
+  audio.volume = 0;
+  var t = setInterval(function () {
+    audio.volume = Math.min(BASE_VOL, audio.volume + 0.08);
+    if (audio.volume >= BASE_VOL) clearInterval(t);
+  }, 80);
+}
+function tryPlay() {
+  var wasPaused = audio.paused;
+  if (audio.readyState >= 1) seekSaved();
+  else audio.addEventListener('loadedmetadata', seekSaved, { once: true });
+  var p = audio.play();
+  if (p && p.then) p.then(function () { if (wasPaused) fadeIn(); else audio.volume = BASE_VOL; }).catch(function () {});
+}
+function initPlayer() {
+  if (playerReady) return;
+  playerReady = true;
+  if (!audio) audio = makeAudio();
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'bgm-btn';
+  btn.setAttribute('aria-label', 'BGMのオン・オフ');
+  btn.textContent = '♪';
+  document.body.appendChild(btn);
+  var style = document.createElement('style');
+  style.textContent = '#bgm-btn{ position:fixed; top:12px; right:12px; z-index:80; width:40px; height:40px; border-radius:50%; border:1px solid #eedfe2; background:rgba(255,255,255,.92); color:#b08a94; font-size:17px; line-height:1; cursor:pointer; box-shadow:0 3px 10px rgba(160,106,118,.14); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }'
+    + '#bgm-btn.on{ background:#f6eeee; color:#8e4a5b; border-color:#b98a94; }';
+  document.head.appendChild(style);
+  function reflect() { btn.classList.toggle('on', !audio.paused); }
+  btn.addEventListener('click', function () {
+    if (audio.paused) { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
+    else { audio.pause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
+  });
+  audio.addEventListener('play', reflect);
+  audio.addEventListener('pause', reflect);
+  reflect();
+  setInterval(function () { if (!audio.paused) savePos(); }, 500);
+  window.addEventListener('pagehide', savePos);
+  if (sessionStorage.getItem('bgm') !== 'off') {
+    sessionStorage.setItem('bgm', 'on');
+    tryPlay();
+    var kick = function () {
+      if (audio.paused && sessionStorage.getItem('bgm') !== 'off') tryPlay();
+    };
+    document.addEventListener('pointerdown', kick);
+    document.getElementById('frame').addEventListener('load', function () {
+      try { document.getElementById('frame').contentWindow.document.addEventListener('pointerdown', kick); } catch (e) {}
+    });
+  }
+}
+function showShell() {
+  document.querySelector('.gate').style.display = 'none';
+  document.getElementById('wrap').style.display = 'block';
+  var fr = document.getElementById('frame');
+  if (!fr.getAttribute('src')) fr.src = 'home.html';
+  initPlayer();
+}
 async function sha256(text) {
   var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
 }
 async function enter() {
+  if (!audio) audio = makeAudio();
+  if (sessionStorage.getItem('bgm') !== 'off' && audio.paused) {
+    audio.volume = BASE_VOL;
+    audio.play().catch(function () {});
+  }
   var v = document.getElementById('pw').value;
   if (await sha256(v) === PASSWORD_HASH) {
     sessionStorage.setItem('entered', 'yes');
-    if (sessionStorage.getItem('bgm') !== 'off') {
-      sessionStorage.setItem('bgm', 'on');
-      try {
-        var ga = new Audio();
-        ga.loop = true;
-        ga.volume = 0.6;
-        ga.src = window.BGM_B64 ? 'data:audio/mpeg;base64,' + window.BGM_B64 : 'bgm.mp3';
-        var gsave = function () { try { sessionStorage.setItem('bgm-pos', String(ga.currentTime)); } catch (e) {} };
-        setInterval(gsave, 300);
-        window.addEventListener('pagehide', gsave);
-        ga.play().catch(function () {});
-      } catch (e) {}
-    }
-    location.href = 'app.html';
+    if (sessionStorage.getItem('bgm') !== 'off') sessionStorage.setItem('bgm', 'on');
+    showShell();
   } else {
+    if (audio) audio.pause();
     document.getElementById('err').textContent = 'パスワードが違います。';
   }
 }
 document.getElementById('go').addEventListener('click', enter);
 document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') enter(); });
+if (sessionStorage.getItem('entered') === 'yes') showShell();
 </script>
 </body>
 </html>
