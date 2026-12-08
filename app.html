@@ -62,6 +62,15 @@ if (sessionStorage.getItem('entered') !== 'yes') { location.replace('index.html'
   audio.addEventListener('pause', reflect);
   setInterval(function () { if (!audio.paused) savePos(); }, 500);
   window.addEventListener('pagehide', savePos);
+  var hiddenWasPlaying = false;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      hiddenWasPlaying = !audio.paused;
+      if (!audio.paused) { audio.pause(); savePos(); }
+    } else if (hiddenWasPlaying && sessionStorage.getItem('bgm') !== 'off') {
+      tryPlay();
+    }
+  });
   if (sessionStorage.getItem('bgm') !== 'off') {
     sessionStorage.setItem('bgm', 'on');
     tryPlay();

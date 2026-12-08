@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
   els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
   document.querySelectorAll('.grid').forEach(function (g) {
     g.querySelectorAll('.cell').forEach(function (c, i) {
-      c.style.transitionDelay = Math.min(i, 11) * 45 + 'ms';
+      c.style.transitionDelay = Math.min(i, 11) * 65 + 'ms';
     });
   });
 });
@@ -95,7 +95,15 @@ document.addEventListener('DOMContentLoaded', function () {
     audio.addEventListener('pause', reflect);
     setInterval(function () { if (!audio.paused) savePos(); }, 500);
     window.addEventListener('pagehide', savePos);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) savePos(); });
+    var hiddenWasPlaying = false;
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        hiddenWasPlaying = !audio.paused;
+        if (!audio.paused) { audio.pause(); savePos(); }
+      } else if (hiddenWasPlaying && sessionStorage.getItem('bgm') !== 'off') {
+        tryPlay();
+      }
+    });
     if (sessionStorage.getItem('bgm') !== 'off') {
       sessionStorage.setItem('bgm', 'on');
       tryPlay();

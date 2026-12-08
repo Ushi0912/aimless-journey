@@ -145,7 +145,7 @@ h2.sec::after{ color:var(--rose); }
 nav.main{ box-shadow:0 -6px 24px rgba(160,106,118,.07); border-top:1px solid #f0e4e4; }
 nav.main a{ transition:all .35s ease; }
 nav.main a.now{ background:var(--rose-deep); border-color:var(--rose-deep); }
-.grid .cell{ transition:transform .45s ease, box-shadow .45s ease, opacity .3s ease; }
+.grid .cell{ transition:transform 1.1s ease, box-shadow .6s ease, opacity 1.1s ease; }
 .grid .cell:hover{ transform:scale(1.03); box-shadow:0 8px 20px rgba(160,106,118,.16); }
 .viewer.open{ animation:fadeup .6s ease both; }
 .reader:not([hidden]) .reader-box{ animation:readerin .45s cubic-bezier(.22,.9,.32,1) both; }
