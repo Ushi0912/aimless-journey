@@ -23,6 +23,7 @@ if (sessionStorage.getItem('entered') !== 'yes') { location.replace('index.html'
   function current() {
     try {
       var loc = fr.contentWindow.location;
+      if (loc.protocol !== 'https:' && loc.protocol !== 'http:') return null;
       var name = loc.pathname.split('/').pop();
       if (!name || name === 'index.html' || name === 'app.html') return null;
       return name + loc.search + loc.hash;
@@ -33,6 +34,7 @@ if (sessionStorage.getItem('entered') !== 'yes') { location.replace('index.html'
   setInterval(save, 1000);
   var last = null;
   try { last = sessionStorage.getItem('last-page'); } catch (e) {}
+  if (last && !/^[a-z0-9\-]+\.html([?#].*)?$/i.test(last)) { try { sessionStorage.removeItem('last-page'); } catch (e) {} last = null; }
   if (last && !fr.getAttribute('src')) fr.src = last;
 })();
 
