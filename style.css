@@ -312,5 +312,5 @@ h2.sec{ font-weight:600; }
 html{ scroll-behavior:smooth; }
 .panel h2.sec{ scroll-margin-top:64px; }
 .toc{ text-align:center; font-size:12.5px; margin:8px 0 2px; color:#c9a7ae; }
-.toc a{ color:var(--rose-deep); text-decoration:none; margin:0 7px; letter-spacing:.04em; }
+.toc a{ color:var(--rose-deep); text-decoration:none; margin:0 7px; letter-spacing:.04em; white-space:nowrap; }
 .mview-count{ position:absolute; top:10px; left:12px; z-index:5; background:rgba(74,54,54,.55); color:#fff; font-size:11px; padding:3px 10px; border-radius:999px; letter-spacing:.08em; }
