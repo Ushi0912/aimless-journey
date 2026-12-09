@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=122">
+<link rel="stylesheet" href="style.css?v=123">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -32,7 +32,14 @@ function makeAudio() {
   var a = new Audio();
   a.loop = true;
   a.preload = 'auto';
-  a.src = window.BGM_B64 ? 'data:audio/mpeg;base64,' + window.BGM_B64 : 'bgm.mp3';
+  if (window.BGM_B64) {
+    try {
+      var bin = atob(window.BGM_B64);
+      var bytes = new Uint8Array(bin.length);
+      for (var bi = 0; bi < bin.length; bi++) bytes[bi] = bin.charCodeAt(bi);
+      a.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+    } catch (e) { a.src = 'data:audio/mpeg;base64,' + window.BGM_B64; }
+  } else { a.src = 'bgm.mp3'; }
   return a;
 }
 function savePos() { if (audio) { try { sessionStorage.setItem('bgm-pos', String(audio.currentTime)); } catch (e) {} } }

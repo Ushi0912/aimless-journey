@@ -47,7 +47,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var audio = new Audio();
     audio.loop = true;
     audio.preload = 'auto';
-    audio.src = window.BGM_B64 ? 'data:audio/mpeg;base64,' + window.BGM_B64 : 'bgm.mp3';
+    if (window.BGM_B64) {
+      try {
+        var bin = atob(window.BGM_B64);
+        var bytes = new Uint8Array(bin.length);
+        for (var bi = 0; bi < bin.length; bi++) bytes[bi] = bin.charCodeAt(bi);
+        audio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+      } catch (e) { audio.src = 'data:audio/mpeg;base64,' + window.BGM_B64; }
+    } else { audio.src = 'bgm.mp3'; }
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'bgm-btn';
