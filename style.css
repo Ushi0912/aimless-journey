@@ -297,11 +297,11 @@ h2.sec.in::after{ animation:sparkle 1s ease both; }
 
 /* ==== まとめページ化と付箋タブ（2026-12-07） ==== */
 nav.main a{ flex-basis:calc((100% - 24px)/4); font-size:13.5px; letter-spacing:.02em; padding:12px 2px; }
-#ptabs{ position:sticky; top:0; z-index:40; background:linear-gradient(to bottom, rgba(255,253,253,.97) 65%, rgba(255,253,253,0)); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:10px 0 14px; border:none; border-radius:0; justify-content:center; gap:2px; }
+#ptabs{ position:sticky; top:0; z-index:40; background:linear-gradient(to bottom, rgba(255,253,253,.97) 65%, rgba(255,253,253,0)); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:10px 0 14px; border:none; border-radius:0; justify-content:center; gap:8px; }
 #dtabs{ position:sticky; top:0; z-index:40; background:linear-gradient(to bottom, rgba(255,253,253,.97) 75%, rgba(255,253,253,.93)); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:10px 4px 0; border:none; border-bottom:1px solid #eedfe2; border-radius:0; justify-content:center; gap:3px; align-items:flex-end; }
-#ptabs button{ border:none; border-radius:0; background:none; font-weight:500; color:#7a686d; letter-spacing:.1em; padding:11px 18px; font-size:15.5px; box-shadow:none; }
+#ptabs button{ border:1px solid rgba(185,138,148,.38); border-radius:999px; background:rgba(255,255,255,.78); font-weight:500; color:#6d565c; letter-spacing:.1em; padding:9px 18px; font-size:15.5px; box-shadow:0 0 14px rgba(185,138,148,.38), 0 2px 6px rgba(160,106,118,.10); }
 #dtabs button{ border:1px solid #eedfe2; border-bottom:none; border-radius:9px 9px 0 0; background:var(--rose-soft); font-weight:500; color:#7a686d; letter-spacing:.06em; padding:8px 11px 7px; font-size:12.5px; box-shadow:none; position:relative; top:1px; }
-#ptabs button.now{ background:none; border:none; color:var(--rose-deep); font-weight:700; box-shadow:inset 0 -1px 0 var(--rose-deep); }
+#ptabs button.now{ background:var(--rose-soft); border-color:rgba(185,138,148,.6); color:var(--rose-deep); font-weight:700; box-shadow:0 0 18px rgba(185,138,148,.6), 0 2px 8px rgba(160,106,118,.14); }
 #dtabs button.now{ background:#fffdfd; border-color:#eedfe2; color:var(--rose-deep); font-weight:700; box-shadow:none; }
 .char-emo{ font-size:15px; margin-top:6px; }
 .theme-note{ font-size:12px; color:#8d8d8d; letter-spacing:.1em; margin-bottom:10px; }
