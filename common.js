@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var pos = parseFloat(sessionStorage.getItem('bgm-pos') || '0');
       if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
     }
-    var BASE_VOL = 0.6;
+    var BASE_VOL = 0.3;
     var fadeTimer = null;
     function fadeIn() {
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
