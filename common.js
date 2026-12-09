@@ -34,6 +34,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* ===== BGM（甘茶の音楽工房） ===== */
 (function () {
+  var bgmState = 0, bgmCbs = [];
+  function loadBgmData(cb) {
+    if (window.BGM_B64) { if (cb) cb(); return; }
+    if (cb) bgmCbs.push(cb);
+    if (bgmState === 1) return;
+    bgmState = 1;
+    function done() { bgmState = 2; var cbs = bgmCbs.splice(0); for (var ci = 0; ci < cbs.length; ci++) cbs[ci](); }
+    var s1 = document.createElement('script');
+    s1.src = 'bgm-data-1.js';
+    s1.onload = function () {
+      var s2 = document.createElement('script');
+      s2.src = 'bgm-data-2.js';
+      s2.onload = done;
+      s2.onerror = done;
+      document.head.appendChild(s2);
+    };
+    s1.onerror = done;
+    document.head.appendChild(s1);
+  }
   function init() {
     var foot0 = document.querySelector('footer.site');
     if (foot0 && !foot0.querySelector('.bgm-credit')) {
@@ -47,14 +66,16 @@ document.addEventListener('DOMContentLoaded', function () {
     var audio = new Audio();
     audio.loop = true;
     audio.preload = 'auto';
-    if (window.BGM_B64) {
+    function setSrc() {
       try {
         var bin = atob(window.BGM_B64);
         var bytes = new Uint8Array(bin.length);
         for (var bi = 0; bi < bin.length; bi++) bytes[bi] = bin.charCodeAt(bi);
         audio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
       } catch (e) { audio.src = 'data:audio/mpeg;base64,' + window.BGM_B64; }
-    } else { audio.src = 'bgm.mp3'; }
+    }
+    if (window.BGM_B64) setSrc();
+    else loadBgmData(function () { if (window.BGM_B64 && !audio.src) { setSrc(); if (sessionStorage.getItem('bgm') !== 'off') tryPlay(); } });
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'bgm-btn';
