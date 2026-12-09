@@ -104,7 +104,8 @@ document.addEventListener('DOMContentLoaded', function () {
     audio.addEventListener('play', reflect);
     audio.addEventListener('pause', reflect);
     setInterval(function () { if (!audio.paused) savePos(); }, 500);
-    window.addEventListener('pagehide', savePos);
+    window.addEventListener('pagehide', function () { savePos(); fadeOutPause(); });
+    document.addEventListener('freeze', function () { if (!audio.paused) { hiddenWasPlaying = true; fadeOutPause(); savePos(); } });
     var hiddenWasPlaying = false;
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {

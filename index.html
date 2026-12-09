@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=117">
+<link rel="stylesheet" href="style.css?v=118">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -87,7 +87,8 @@ function initPlayer() {
   audio.addEventListener('pause', reflect);
   reflect();
   setInterval(function () { if (!audio.paused) savePos(); }, 500);
-  window.addEventListener('pagehide', savePos);
+  window.addEventListener('pagehide', function () { savePos(); fadeOutPause(); });
+  document.addEventListener('freeze', function () { if (!audio.paused) { hiddenWasPlaying = true; fadeOutPause(); savePos(); } });
   var hiddenWasPlaying = false;
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
