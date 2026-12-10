@@ -205,7 +205,6 @@ document.addEventListener('DOMContentLoaded', function () {
       var el = ensureInd();
       el.style.opacity = String(Math.min(1, dy / TH));
       el.style.transform = 'translate(-50%,' + Math.min(16, -60 + dy * 0.6) + 'px)';
-      el.textContent = dy >= TH ? '離すと更新' : '↓ 引っ張って更新';
     } else if (ind) { ind.style.opacity = '0'; }
   }, { passive: true });
   document.addEventListener('touchend', function (e) {
