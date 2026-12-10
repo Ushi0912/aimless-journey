@@ -178,3 +178,43 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* ===== 引っ張って更新（プル・トゥ・リフレッシュ） ===== */
+(function () {
+  document.documentElement.style.overscrollBehaviorY = 'none';
+  var startY = null, pulling = false, TH = 80, ind = null;
+  function ensureInd() {
+    if (ind) return ind;
+    ind = document.createElement('div');
+    ind.textContent = '↓ 引っ張って更新';
+    ind.style.cssText = 'position:fixed;top:8px;left:50%;transform:translate(-50%,-60px);z-index:200;background:rgba(255,255,255,.94);border:1px solid #eedfe2;color:#8e4a5b;font-size:12px;letter-spacing:.06em;padding:7px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(160,106,118,.18);opacity:0;transition:transform .18s ease,opacity .18s ease;pointer-events:none;';
+    document.body.appendChild(ind);
+    return ind;
+  }
+  function modalOpen() {
+    return document.body.style.overflow === 'hidden' || !!document.querySelector('#mview:not([hidden]), .reader:not([hidden])');
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (window.scrollY <= 0 && !modalOpen() && e.touches.length === 1) { startY = e.touches[0].clientY; pulling = true; }
+    else { startY = null; pulling = false; }
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!pulling || startY === null) return;
+    var dy = e.touches[0].clientY - startY;
+    if (dy > 8 && window.scrollY <= 0) {
+      var el = ensureInd();
+      el.style.opacity = String(Math.min(1, dy / TH));
+      el.style.transform = 'translate(-50%,' + Math.min(16, -60 + dy * 0.6) + 'px)';
+      el.textContent = dy >= TH ? '離すと更新' : '↓ 引っ張って更新';
+    } else if (ind) { ind.style.opacity = '0'; }
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!pulling) return;
+    pulling = false;
+    if (startY === null) return;
+    var dy = e.changedTouches[0].clientY - startY;
+    startY = null;
+    if (ind) { ind.style.opacity = '0'; ind.style.transform = 'translate(-50%,-60px)'; }
+    if (dy >= TH && window.scrollY <= 0 && !modalOpen()) location.reload();
+  });
+})();
