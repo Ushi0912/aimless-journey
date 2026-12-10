@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=129">
-<script src="common.js?v=129"></script>
+<link rel="stylesheet" href="style.css?v=130">
+<script src="common.js?v=130"></script>
 </head>
 <body>
 <div class="wrap">
@@ -148,7 +148,7 @@ function renderViewer() {
   var wlink = document.getElementById('mworklink');
   if (!cur.showLink && g.work) { wlink.href = 'stories.html?work=' + encodeURIComponent(g.work); wlink.textContent = '『' + g.work + '』を読む'; wlink.style.display = ''; } else { wlink.style.display = 'none'; }
   var plink = document.getElementById('mpostview');
-  if (!cur.showLink && g.items[0].post) { plink.href = g.items[0].post; plink.style.display = ''; } else { plink.style.display = 'none'; }
+  if (!cur.showLink && g.items[0].post) { plink.href = g.items[0].post; plink.textContent = g.work ? 'ツイートで読む' : '投稿を見る'; plink.style.display = ''; } else { plink.style.display = 'none'; }
   var cnt = document.getElementById('mcount');
   if (g.items.length > 1) { cnt.hidden = false; cnt.textContent = '1 / ' + g.items.length; } else { cnt.hidden = true; }
   document.getElementById('mprev').classList.toggle('off', cur.i <= 0);
