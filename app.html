@@ -131,6 +131,13 @@ var bgmState = 0;
       tryPlay();
     }
   });
+  var awayWasPlaying = false;
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'bgm-away' && audio && !audio.paused) { awayWasPlaying = true; fadeOutPause(); savePos(); }
+  });
+  function resumeAway() { if (awayWasPlaying && sessionStorage.getItem('bgm') !== 'off') { awayWasPlaying = false; tryPlay(); } }
+  window.addEventListener('focus', resumeAway);
+  window.addEventListener('pageshow', resumeAway);
   if (sessionStorage.getItem('bgm') !== 'off') {
     sessionStorage.setItem('bgm', 'on');
     tryPlay();
