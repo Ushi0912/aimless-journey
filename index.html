@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=134">
+<link rel="stylesheet" href="style.css?v=135">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -18,6 +18,15 @@
     <input type="password" id="pw" placeholder="Password" autocomplete="off">
     <button id="go">Enter</button>
     <p class="err" id="err"></p>
+  </div>
+</div>
+<div class="bgm-ask" id="bgm-ask" hidden>
+  <div class="bgm-ask-box">
+    <p>BGMを再生しますか？</p>
+    <div class="bgm-ask-btns">
+      <button type="button" id="bgm-yes">はい</button>
+      <button type="button" id="bgm-no">いいえ</button>
+    </div>
   </div>
 </div>
 <div id="wrap"><iframe id="frame" title="Aimless journey"></iframe></div>
@@ -62,7 +71,7 @@ function makeAudio() {
   else loadBgm(function () {
     if (window.BGM_B64 && !a.src) {
       setBgmSrc(a);
-      if (a === audio && sessionStorage.getItem('bgm') !== 'off' && sessionStorage.getItem('entered') === 'yes') tryPlay();
+      if (a === audio && sessionStorage.getItem('bgm') !== 'off' && sessionStorage.getItem('entered') === 'yes' && document.getElementById('bgm-ask').hidden) tryPlay();
     }
   });
   return a;
@@ -163,20 +172,24 @@ async function sha256(text) {
 async function enter() {
   loadBgm();
   if (!audio) audio = makeAudio();
-  if (sessionStorage.getItem('bgm') !== 'off' && audio.paused) {
-    audio.volume = BASE_VOL;
-    audio.play().catch(function () {});
-  }
   var v = document.getElementById('pw').value;
   if (await sha256(v) === PASSWORD_HASH) {
     sessionStorage.setItem('entered', 'yes');
-    if (sessionStorage.getItem('bgm') !== 'off') sessionStorage.setItem('bgm', 'on');
-    showShell();
+    document.getElementById('bgm-ask').hidden = false;
   } else {
-    if (audio) audio.pause();
     document.getElementById('err').textContent = 'パスワードが違います。';
   }
 }
+document.getElementById('bgm-yes').addEventListener('click', function () {
+  sessionStorage.setItem('bgm', 'on');
+  document.getElementById('bgm-ask').hidden = true;
+  showShell();
+});
+document.getElementById('bgm-no').addEventListener('click', function () {
+  sessionStorage.setItem('bgm', 'off');
+  document.getElementById('bgm-ask').hidden = true;
+  showShell();
+});
 document.getElementById('go').addEventListener('click', enter);
 document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') enter(); });
 if (sessionStorage.getItem('entered') === 'yes') showShell();

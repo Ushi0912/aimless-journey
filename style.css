@@ -326,3 +326,11 @@ html{ scroll-behavior:smooth; }
 .mview-imgs .mslide .mview-img{ width:auto; max-width:100%; height:auto; max-height:100%; object-fit:contain; background:transparent; }
 .mview-imgs img + img{ margin-top:0; }
 .mview-imgs.fit{ height:calc(92svh - 130px); }
+
+/* 入口：BGM再生の確認 */
+.bgm-ask{ position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; background:rgba(255,253,253,.55); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+.bgm-ask[hidden]{ display:none; }
+.bgm-ask-box{ background:#fff; border:1px solid #f0e2e6; border-radius:18px; box-shadow:0 12px 40px rgba(160,106,118,.18); padding:28px 30px 24px; text-align:center; animation:readerin .45s cubic-bezier(.22,.9,.32,1) both; }
+.bgm-ask-box p{ margin:0 0 18px; font-size:15px; letter-spacing:.08em; }
+.bgm-ask-btns{ display:flex; gap:16px; justify-content:center; }
+.bgm-ask-btns button{ border:1px solid rgba(185,138,148,.5); background:rgba(255,255,255,.92); color:#8e4a5b; border-radius:999px; padding:9px 30px; font-size:14px; font-weight:600; letter-spacing:.1em; cursor:pointer; box-shadow:0 0 14px rgba(185,138,148,.35); font-family:inherit; }
