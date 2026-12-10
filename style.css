@@ -345,3 +345,6 @@ html{ scroll-behavior:smooth; }
 /* Database比較表：項目名は中央に（2026-12-10） */
 .cmp-row .k{ display:flex; align-items:center; gap:12px; text-align:center; letter-spacing:.12em; }
 .cmp-row .k::before, .cmp-row .k::after{ content:''; flex:1; border-top:1px solid #f0e4e6; }
+
+/* Database比較表：値も中央寄せ（2026-12-10） */
+.cmp-row .v{ text-align:center; }
