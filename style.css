@@ -334,3 +334,10 @@ html{ scroll-behavior:smooth; }
 .bgm-ask-box p{ margin:0 0 18px; font-size:15px; letter-spacing:.08em; }
 .bgm-ask-btns{ display:flex; gap:16px; justify-content:center; }
 .bgm-ask-btns button{ border:1px solid rgba(185,138,148,.5); background:rgba(255,255,255,.92); color:#8e4a5b; border-radius:999px; padding:9px 30px; font-size:14px; font-weight:600; letter-spacing:.1em; cursor:pointer; box-shadow:0 0 14px rgba(185,138,148,.35); font-family:inherit; }
+
+/* Database比較表：項目名は1行で（2026-12-10） */
+.cmp-head{ grid-template-columns:1fr 1fr; }
+.cmp-head > div:first-child{ display:none; }
+.cmp-row{ grid-template-columns:1fr 1fr; gap:2px 14px; padding:10px 0; }
+.cmp-row .k{ grid-column:1 / -1; font-size:11.5px; letter-spacing:.06em; padding-top:0; margin-bottom:1px; white-space:nowrap; }
+.cmp-row .v[style]{ grid-column:1 / -1 !important; }
