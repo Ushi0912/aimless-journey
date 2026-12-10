@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=130">
-<script src="common.js?v=130"></script>
+<link rel="stylesheet" href="style.css?v=131">
+<script src="common.js?v=131"></script>
 </head>
 <body>
 <div class="wrap">
@@ -137,7 +137,7 @@ var cur = { groups: [], i: 0, showLink: false };
 function renderViewer() {
   var g = cur.groups[cur.i];
   var box = document.getElementById('mimgs');
-  box.innerHTML = g.items.map(function (it) { return '<img class="mview-img protected" src="' + resolveSrc(it.src) + '" alt="">'; }).join('');
+  box.innerHTML = g.items.map(function (it) { return '<div class="mslide"><img class="mview-img protected" src="' + resolveSrc(it.src) + '" alt=""></div>'; }).join('');
   box.scrollTop = 0;
   box.classList.toggle('fit', !cur.showLink && g.items.length === 1);
   var capEl = document.getElementById('mcap');
@@ -172,7 +172,7 @@ function closeViewer() {
 document.getElementById('mimgs').addEventListener('scroll', function () {
   var g = cur.groups[cur.i]; if (!g || g.items.length < 2) return;
   var box = document.getElementById('mimgs');
-  var imgs = box.querySelectorAll('img');
+  var imgs = box.querySelectorAll('.mslide');
   var idx = 0;
   for (var k = 0; k < imgs.length; k++) { if (imgs[k].offsetTop - box.offsetTop <= box.scrollTop + 40) idx = k; }
   document.getElementById('mcount').textContent = (idx + 1) + ' / ' + g.items.length;

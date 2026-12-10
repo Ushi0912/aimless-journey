@@ -319,3 +319,10 @@ html{ scroll-behavior:smooth; }
 #mtabs{ position:sticky; top:0; z-index:40; justify-content:center; gap:8px; margin:0 0 10px; padding:10px 0 12px; background:linear-gradient(rgba(255,253,253,.96), rgba(255,253,253,.88) 70%, rgba(255,253,253,0)); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
 #mtabs button{ border:1px solid rgba(185,138,148,.38); background:rgba(255,255,255,.78); color:#6d565c; padding:8px 20px; box-shadow:0 0 14px rgba(185,138,148,.38), 0 2px 6px rgba(160,106,118,.10); }
 #mtabs button.now{ background:var(--rose-soft); border-color:rgba(185,138,148,.6); color:var(--rose-deep); box-shadow:0 0 18px rgba(185,138,148,.6), 0 2px 8px rgba(160,106,118,.14); }
+
+/* Media拡大：スライド式・画像は常に真ん中（2026-12-10） */
+.mview-imgs{ height:calc(92svh - 130px); scroll-snap-type:y mandatory; }
+.mview-imgs .mslide{ height:100%; display:flex; align-items:center; justify-content:center; scroll-snap-align:start; }
+.mview-imgs .mslide .mview-img{ width:auto; max-width:100%; height:auto; max-height:100%; object-fit:contain; background:transparent; }
+.mview-imgs img + img{ margin-top:0; }
+.mview-imgs.fit{ height:calc(92svh - 130px); }
