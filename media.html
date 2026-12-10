@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=128">
-<script src="common.js?v=128"></script>
+<link rel="stylesheet" href="style.css?v=129">
+<script src="common.js?v=129"></script>
 </head>
 <body>
 <div class="wrap">
@@ -46,7 +46,7 @@
       <button type="button" class="mview-nav prev" id="mprev" aria-label="前へ">‹</button>
       <button type="button" class="mview-nav next" id="mnext" aria-label="次へ">›</button>
       <p class="mview-cap" id="mcap"></p>
-      <p class="mview-linkwrap"><a class="btn" id="mpostlink" href="#" target="_blank" rel="noopener" style="display:none;">解説を読む</a><a class="btn" id="mworklink" href="#" style="display:none;">小説を読む</a></p>
+      <p class="mview-linkwrap"><a class="btn" id="mpostlink" href="#" target="_blank" rel="noopener" style="display:none;">解説を読む</a><a class="btn" id="mworklink" href="#" style="display:none;">小説を読む</a><a class="btn" id="mpostview" href="#" target="_blank" rel="noopener" style="display:none;">投稿を見る</a></p>
     </div>
   </div>
 
@@ -147,6 +147,8 @@ function renderViewer() {
   if (cur.showLink && g.post) { link.href = g.post; link.style.display = ''; } else { link.style.display = 'none'; }
   var wlink = document.getElementById('mworklink');
   if (!cur.showLink && g.work) { wlink.href = 'stories.html?work=' + encodeURIComponent(g.work); wlink.textContent = '『' + g.work + '』を読む'; wlink.style.display = ''; } else { wlink.style.display = 'none'; }
+  var plink = document.getElementById('mpostview');
+  if (!cur.showLink && g.items[0].post) { plink.href = g.items[0].post; plink.style.display = ''; } else { plink.style.display = 'none'; }
   var cnt = document.getElementById('mcount');
   if (g.items.length > 1) { cnt.hidden = false; cnt.textContent = '1 / ' + g.items.length; } else { cnt.hidden = true; }
   document.getElementById('mprev').classList.toggle('off', cur.i <= 0);
@@ -174,6 +176,7 @@ document.getElementById('mimgs').addEventListener('scroll', function () {
   var idx = 0;
   for (var k = 0; k < imgs.length; k++) { if (imgs[k].offsetTop - box.offsetTop <= box.scrollTop + 40) idx = k; }
   document.getElementById('mcount').textContent = (idx + 1) + ' / ' + g.items.length;
+  if (!cur.showLink) { var pl = document.getElementById('mpostview'); var it2 = g.items[idx]; if (it2 && it2.post) { pl.href = it2.post; pl.style.display = ''; } else { pl.style.display = 'none'; } }
 }, { passive: true });
 document.getElementById('mview-back').addEventListener('click', closeViewer);
 document.getElementById('mview-close').addEventListener('click', closeViewer);
