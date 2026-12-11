@@ -382,3 +382,6 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 
 p, li, .cmp-row .v, .desc, .note{ text-wrap:pretty; }
 h2.sec, h3, .cmp-sub, .sub-label, .char-name, .work h3{ text-wrap:balance; }
+
+.cmp-names{ display:grid; grid-template-columns:1fr 1fr; position:sticky; top:146px; z-index:37; background:rgba(255,253,253,.94); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:6px 0 4px; margin-bottom:2px; }
+.cmp-names .n{ text-align:center; font-weight:600; font-size:13px; color:var(--rose-deep); letter-spacing:.1em; }
