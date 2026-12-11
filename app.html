@@ -90,20 +90,20 @@ var bgmState = 0;
   }
   var BASE_VOL = 0.2;
   var fadeTimer = null;
-  function fadeTo(target, done) {
+  function fadeTo(target, dur, done) {
     if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-    var from = audio.volume, t0 = Date.now(), dur = 650;
+    var from = audio.volume, t0 = Date.now();
     fadeTimer = setInterval(function () {
       var k = Math.min(1, (Date.now() - t0) / dur);
-      var e = 1 - Math.pow(1 - k, 2);
+      var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       audio.volume = Math.max(0, Math.min(1, from + (target - from) * e));
       if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
     }, 30);
   }
-  function fadeIn() { fadeTo(BASE_VOL); }
+  function fadeIn() { fadeTo(BASE_VOL, 1400); }
   function fadeOutPause() {
     if (audio.paused) return;
-    fadeTo(0, function () { audio.pause(); audio.volume = BASE_VOL; });
+    fadeTo(0, 900, function () { audio.pause(); audio.volume = BASE_VOL; });
   }
   function tryPlay() {
     if (audio.paused) audio.volume = 0;
