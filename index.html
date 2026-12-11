@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=171">
+<link rel="stylesheet" href="style.css?v=172">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -114,7 +114,7 @@ function tryPlay() {
 function initPlayer() {
   if (playerReady) return;
   playerReady = true;
-  if (!audio) audio = makeAudio();
+  if (!audio) { if (sessionStorage.getItem('bgm') === 'off') { audio = new Audio(); audio.loop = true; } else audio = makeAudio(); }
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.id = 'bgm-btn';
@@ -127,7 +127,7 @@ function initPlayer() {
   document.head.appendChild(style);
   function reflect() { btn.classList.toggle('on', !audio.paused); }
   btn.addEventListener('click', function () {
-    if (audio.paused) { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
+    if (audio.paused) { sessionStorage.setItem('bgm', 'on'); if (!audio.src) { loadBgm(function () { if (window.BGM_B64 && !audio.src) { setBgmSrc(audio); tryPlay(); } }); } else tryPlay(); }
     else { fadeOutPause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
   });
   audio.addEventListener('play', reflect);
@@ -176,8 +176,6 @@ async function sha256(text) {
   return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
 }
 async function enter() {
-  loadBgm();
-  if (!audio) audio = makeAudio();
   var v = document.getElementById('pw').value;
   if (await sha256(v) === PASSWORD_HASH) {
     sessionStorage.setItem('entered', 'yes');
@@ -188,6 +186,8 @@ async function enter() {
 }
 document.getElementById('bgm-yes').addEventListener('click', function () {
   sessionStorage.setItem('bgm', 'on');
+  loadBgm();
+  if (!audio) audio = makeAudio();
   document.getElementById('bgm-ask').hidden = true;
   showShell();
 });
