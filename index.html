@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=143">
+<link rel="stylesheet" href="style.css?v=144">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -82,28 +82,28 @@ function seekSaved() {
   if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
 }
 var fadeTimer = null;
-function fadeIn() {
+function fadeTo(target, done) {
   if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-  audio.volume = 0;
+  var from = audio.volume, t0 = Date.now(), dur = 650;
   fadeTimer = setInterval(function () {
-    audio.volume = Math.min(BASE_VOL, audio.volume + 0.08);
-    if (audio.volume >= BASE_VOL) { clearInterval(fadeTimer); fadeTimer = null; }
-  }, 80);
+    var k = Math.min(1, (Date.now() - t0) / dur);
+    var e = 1 - Math.pow(1 - k, 2);
+    audio.volume = Math.max(0, Math.min(1, from + (target - from) * e));
+    if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
+  }, 30);
 }
+function fadeIn() { fadeTo(BASE_VOL); }
 function fadeOutPause() {
-  if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
   if (audio.paused) return;
-  fadeTimer = setInterval(function () {
-    audio.volume = Math.max(0, audio.volume - 0.09);
-    if (audio.volume <= 0) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = BASE_VOL; }
-  }, 70);
+  fadeTo(0, function () { audio.pause(); audio.volume = BASE_VOL; });
 }
 function tryPlay() {
   var wasPaused = audio.paused;
   if (audio.readyState >= 1) seekSaved();
   else audio.addEventListener('loadedmetadata', seekSaved, { once: true });
+  if (wasPaused) audio.volume = 0;
   var p = audio.play();
-  if (p && p.then) p.then(function () { if (wasPaused) fadeIn(); else audio.volume = BASE_VOL; }).catch(function () {});
+  if (p && p.then) p.then(function () { fadeIn(); }).catch(function () {});
 }
 function initPlayer() {
   if (playerReady) return;

@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
       cr0.style.cssText = 'display:block;margin-top:6px;font-size:10.5px;color:#b9a3a8;letter-spacing:.05em;';
       foot0.appendChild(cr0);
     }
-    document.addEventListener('click', function (e) {
+    ['pointerdown', 'click'].forEach(function (ev) { document.addEventListener(ev, function (e) {
       var t = e.target;
       var a = t && t.closest ? t.closest('a[href]') : null;
       if (!a) return;
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!/^https?:\/\//i.test(href)) return;
       try { if (new URL(href).origin === location.origin) return; } catch (err) { return; }
       if (window.self !== window.top) { try { window.parent.postMessage({ type: 'bgm-away' }, '*'); } catch (err) {} }
-    });
+    }); });
     if (window.self !== window.top) return;
     var audio = new Audio();
     audio.loop = true;
@@ -111,23 +111,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     var BASE_VOL = 0.2;
     var fadeTimer = null;
-    function fadeIn() {
+    function fadeTo(target, done) {
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-      audio.volume = 0;
+      var from = audio.volume, t0 = Date.now(), dur = 650;
       fadeTimer = setInterval(function () {
-        audio.volume = Math.min(BASE_VOL, audio.volume + 0.08);
-        if (audio.volume >= BASE_VOL) { clearInterval(fadeTimer); fadeTimer = null; }
-      }, 80);
+        var k = Math.min(1, (Date.now() - t0) / dur);
+        var e = 1 - Math.pow(1 - k, 2);
+        audio.volume = Math.max(0, Math.min(1, from + (target - from) * e));
+        if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
+      }, 30);
     }
+    function fadeIn() { fadeTo(BASE_VOL); }
     function fadeOutPause() {
-      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
       if (audio.paused) return;
-      fadeTimer = setInterval(function () {
-        audio.volume = Math.max(0, audio.volume - 0.09);
-        if (audio.volume <= 0) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = BASE_VOL; }
-      }, 70);
+      fadeTo(0, function () { audio.pause(); audio.volume = BASE_VOL; });
     }
     function tryPlay() {
+      if (audio.paused) audio.volume = 0;
       if (audio.readyState >= 1) seekSaved();
       else audio.addEventListener('loadedmetadata', seekSaved, { once: true });
       var p = audio.play();
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
     var awayWasPlaying = false;
-    document.addEventListener('click', function (e) {
+    ['pointerdown', 'click'].forEach(function (ev) { document.addEventListener(ev, function (e) {
       var t = e.target;
       var a = t && t.closest ? t.closest('a[href]') : null;
       if (!a) return;
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!/^https?:\/\//i.test(href)) return;
       try { if (new URL(href).origin === location.origin) return; } catch (err) { return; }
       if (!audio.paused) { awayWasPlaying = true; fadeOutPause(); savePos(); }
-    });
+    }); });
     function resumeAway() { if (awayWasPlaying && sessionStorage.getItem('bgm') !== 'off') { awayWasPlaying = false; tryPlay(); } }
     window.addEventListener('focus', resumeAway);
     window.addEventListener('pageshow', resumeAway);
