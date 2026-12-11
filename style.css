@@ -393,4 +393,4 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 .cmp-names.um-names{ top:118px; }
 .cmp-row .k{ color:var(--rose-deep); font-weight:700; font-size:12px; }
 .cmp-row .v{ color:#3d2c2f; }
-.cmp-row:nth-child(even){ background:rgba(246,238,238,.45); border-radius:8px; }
+.cmp-row{ border-bottom:1px solid #f0e2e5; padding-bottom:10px; }
