@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Database — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=170">
-<script src="common.js?v=170"></script>
+<link rel="stylesheet" href="style.css?v=171">
+<script src="common.js?v=171"></script>
 </head>
 <body>
 <div class="wrap">
@@ -263,8 +263,9 @@ document.getElementById('dtabs').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#dtabs button').forEach(function (x) { x.classList.remove('now'); });
   b.classList.add('now');
-  ['profile','um','report','voice','template','futari'].forEach(function (k) {
-    document.getElementById('sec-' + k).hidden = b.dataset.sec !== k;
+  ['profile','um','template','futari'].forEach(function (k) {
+    var el = document.getElementById('sec-' + k);
+    if (el) el.hidden = b.dataset.sec !== k;
   });
 });
 </script>
