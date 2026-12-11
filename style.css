@@ -380,8 +380,6 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 .tpl-head.open{ position:sticky; top:96px; z-index:38; background:linear-gradient(to bottom, rgba(253,246,247,.98) 85%, rgba(253,246,247,.92)); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); font-size:15px; padding:12px 14px; margin:14px -6px 4px; border:1px solid #ecd9de; border-radius:12px; }
 .tpl-head::after{ font-size:17px; font-weight:700; color:var(--rose-deep); }
 
-p, li, .cmp-row .v, .desc, .note{ text-wrap:pretty; }
-h2.sec, h3, .cmp-sub, .sub-label, .char-name, .work h3{ text-wrap:balance; }
 
 .cmp-names{ display:grid; grid-template-columns:1fr 1fr; position:sticky; top:146px; z-index:37; background:rgba(255,253,253,.94); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:6px 0 4px; margin-bottom:2px; }
 .cmp-names .n{ text-align:center; font-weight:600; font-size:13px; color:var(--rose-deep); letter-spacing:.1em; }
