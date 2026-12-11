@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=163">
-<script src="common.js?v=163"></script>
+<link rel="stylesheet" href="style.css?v=164">
+<script src="common.js?v=164"></script>
 </head>
 <body>
 <div class="wrap">
@@ -166,6 +166,7 @@ function renderViewer() {
     return '<div class="mslide"><img class="mview-img protected" data-key="' + key + '" src="' + src + '" alt=""></div>';
   }).join('');
   box.scrollTop = 0;
+  loadFullFor(g.items.map(function (it) { return it.src.split('/').pop(); }));
   box.classList.toggle('fit', !cur.showLink && g.items.length === 1);
   var capEl = document.getElementById('mcap');
   capEl.style.display = cur.showLink ? '' : 'none';
@@ -258,16 +259,22 @@ function fillMediaImages() {
   s.onload = function () { fillMediaImages(); loadChunks(prefix, n + 1, max, next); };
   s.onerror = function () { fillMediaImages(); if (next) next(); };
   document.head.appendChild(s);
-})('media-thumb-', 1, 2, function () { /* サムネイル2本のあと大きい画像7本。増減したら数を変える */
-  (function loadFull(n) {
-    if (n > 7) return;
+})('media-thumb-', 1, 2, null);
+var CHUNK_OF = {"ill-20251027-01.jpg": 1, "ill-20251101-01.jpg": 1, "ill-20251106-01.jpg": 1, "ill-20251106-02.jpg": 1, "ill-20251211-01.jpg": 1, "ill-20251211-03.jpg": 1, "ill-20251211-02.jpg": 1, "ill-20251222-01.jpg": 1, "ill-20251224-01.jpg": 1, "ill-20251231-02.jpg": 1, "ill-20251231-01.jpg": 1, "ill-20251231-03.jpg": 2, "ill-20260101-01.jpg": 2, "ill-20260101-02.jpg": 2, "ill-20260111-01.jpg": 2, "ill-20260115-01.jpg": 2, "ill-20260115-02.jpg": 2, "ill-20260117-01.jpg": 2, "ill-20260203-01.jpg": 2, "ill-20260203-02.jpg": 2, "ill-20260217-01.jpg": 2, "ill-20260217-02.jpg": 2, "ill-20260311-01.jpg": 2, "ill-20260311-02.jpg": 3, "ill-20260311-03.jpg": 3, "ill-20260310-01.jpg": 3, "ill-20260315-01.jpg": 3, "ill-20260315-03.jpg": 3, "ill-20260315-02.jpg": 3, "ill-20260405-01.jpg": 3, "ill-20260424-01.jpg": 3, "ill-20260506-01.jpg": 3, "ill-20260509-01.jpg": 3, "ill-20260623-01.jpg": 3, "ill-20260823-01.jpg": 4, "ill-20260823-02.jpg": 4, "tpl-20250726-01.jpg": 4, "tpl-20251015-01.jpg": 4, "tpl-20251015-02.jpg": 4, "tpl-20251025-01.jpg": 4, "tpl-20251025-02.jpg": 4, "tpl-20251103-01.jpg": 4, "tpl-20251103-02.jpg": 4, "tpl-20251108-01.jpg": 5, "tpl-20251201-01.jpg": 5, "tpl-20251201-02.jpg": 5, "tpl-20251201-03.jpg": 5, "tpl-20251201-04.jpg": 5, "tpl-20251215-01.jpg": 5, "tpl-20251222-01.jpg": 5, "tpl-20260116-01.jpg": 5, "tpl-20260119-01.jpg": 5, "tpl-20260209-01.jpg": 6, "tpl-20260214-01.jpg": 6, "tpl-20260217-01.jpg": 6, "tpl-20260221-01.jpg": 6, "tpl-20260222-01.jpg": 6, "tpl-20260228-01.jpg": 6, "tpl-20260228-02.jpg": 6, "tpl-20260302-01.jpg": 6, "tpl-20260303-01.jpg": 7, "tpl-20260304-01.jpg": 7, "tpl-20260418-01.jpg": 7, "tpl-20260418-02.jpg": 7, "tpl-20260506-01.jpg": 7};
+var loadedChunks = {};
+function loadFullFor(keys) {
+  var need = {};
+  keys.forEach(function (k) { if (CHUNK_OF[k]) need[CHUNK_OF[k]] = true; });
+  Object.keys(need).forEach(function (n) {
+    if (loadedChunks[n]) return;
+    loadedChunks[n] = true;
     var s = document.createElement('script');
     s.src = 'media-img-' + n + '.js';
-    s.onload = function () { fillMediaImages(); loadFull(n + 1); };
-    s.onerror = function () { fillMediaImages(); };
+    s.onload = function () { fillMediaImages(); };
+    s.onerror = function () { loadedChunks[n] = false; };
     document.head.appendChild(s);
-  })(1);
-});
+  });
+}
 </script>
 </body>
 </html>
