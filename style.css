@@ -377,5 +377,5 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 .tpl-body{ display:none; }
 .tpl-body.open{ display:block; }
 
-.tpl-head{ position:sticky; top:96px; z-index:38; background:linear-gradient(to bottom, rgba(253,246,247,.98) 85%, rgba(253,246,247,.92)); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); font-size:15px; padding:12px 14px; margin:14px -6px 4px; border:1px solid #ecd9de; border-radius:12px; }
+.tpl-head.open{ position:sticky; top:96px; z-index:38; background:linear-gradient(to bottom, rgba(253,246,247,.98) 85%, rgba(253,246,247,.92)); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); font-size:15px; padding:12px 14px; margin:14px -6px 4px; border:1px solid #ecd9de; border-radius:12px; }
 .tpl-head::after{ font-size:17px; font-weight:700; color:var(--rose-deep); }
