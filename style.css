@@ -407,3 +407,6 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 #mtabs button.now{ background:var(--rose-soft); border-color:rgba(185,138,148,.6); color:var(--rose-deep); font-weight:700; box-shadow:0 0 18px rgba(185,138,148,.6), 0 2px 8px rgba(160,106,118,.14); }
 
 #dtabs{ grid-template-columns:auto auto; justify-content:center; }
+
+#dtabs button{ padding:7px 14px; font-size:13.5px; }
+#mtabs button{ padding:7px 14px; font-size:13.5px; }
