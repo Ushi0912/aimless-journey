@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Short stories — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=182">
-<script src="common.js?v=182"></script>
+<link rel="stylesheet" href="style.css?v=183">
+<script src="common.js?v=183"></script>
 </head>
 <body>
 <div class="wrap">
@@ -55,7 +55,7 @@ function fmt(s) {
 function renderWorks(WORKS) {
   window.__WORKS = WORKS;
   document.getElementById('works').innerHTML = WORKS.map(function (w, i) {
-    return '<div class="work" data-i="' + i + '"><h3>' + esc(w.title) + '</h3><div class="desc">' + esc(w.desc) + '<br>' + w.date + '</div><div class="hint">タップで本文を読む</div></div>';
+    return '<div class="work" data-i="' + i + '"><h3>' + esc(w.title) + '</h3><div class="desc">' + esc(w.desc) + '<br>' + w.date + '　' + w.body.replace(/\s/g, '').length.toLocaleString() + '字</div><div class="hint">タップで本文を読む</div></div>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.work'), function (el) {
     el.addEventListener('click', function () { openReader(+el.getAttribute('data-i')); });
