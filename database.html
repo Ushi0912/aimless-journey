@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Database — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=186">
-<script src="common.js?v=186"></script>
+<link rel="stylesheet" href="style.css?v=187">
+<script src="common.js?v=187"></script>
 </head>
 <body>
 <div class="wrap">
@@ -169,6 +169,12 @@ document.querySelectorAll('.tpl-head').forEach(function (h) {
     var body = h.nextElementSibling;
     var open = body.classList.toggle('open');
     h.classList.toggle('open', open);
+    if (!open) {
+      var sec = h.closest('div[id^="sec-"]');
+      var first = sec ? sec.querySelector('.tpl-head') : h;
+      var y = first.getBoundingClientRect().top + window.scrollY - 150;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
   });
 });
 document.querySelectorAll('.tpl-toc a').forEach(function (a) {
