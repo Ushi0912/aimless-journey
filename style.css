@@ -361,3 +361,8 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 .reader-box, .mview-box{ top:calc(4svh + 46px); }
 .mview-linkwrap.btn{ margin:7px 10px; }
 .reader-post.btn, .reader-post .btn{ margin:7px 10px; }
+
+.kote-head{ grid-column:1 / -1; text-align:center; color:var(--rose-deep); letter-spacing:.24em; font-size:14px; font-weight:600; margin:22px 0 4px; }
+.grid .cell.kote::before{ content:''; position:absolute; inset:0; border-radius:inherit; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); background:rgba(255,255,255,.28); }
+.grid .cell.kote::after{ content:'コテ同'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; letter-spacing:.3em; font-size:13px; font-weight:600; text-shadow:0 1px 6px rgba(90,50,60,.55); }
+.grid .cell.kote .cnt{ z-index:1; }
