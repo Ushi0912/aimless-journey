@@ -370,3 +370,9 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 .tpl-toc::-webkit-scrollbar{ display:none; }
 .tpl-toc a{ flex:0 0 auto; font-size:11.5px; color:var(--rose-deep); border:1px solid #ecd9de; background:#fdf6f7; border-radius:999px; padding:4px 11px; text-decoration:none; letter-spacing:.04em; }
 .cmp-sub{ scroll-margin-top:175px; }
+
+.tpl-head{ cursor:pointer; padding:10px 0 6px; border-bottom:1px solid #f3e3e8; }
+.tpl-head::after{ content:'＋'; float:right; color:var(--rose); font-size:13px; }
+.tpl-head.open::after{ content:'−'; }
+.tpl-body{ display:none; }
+.tpl-body.open{ display:block; }
