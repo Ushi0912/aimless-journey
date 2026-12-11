@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(function () { en.target.style.transitionDelay = ''; }, 1000);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
   els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
   document.querySelectorAll('.grid').forEach(function (g) {
     g.querySelectorAll('.cell').forEach(function (c, i) {
