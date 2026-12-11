@@ -105,7 +105,7 @@ p.gap-s{ margin-top:22px; }
 .rv{ opacity:0; transform:translateY(14px); transition:opacity 1.5s ease, transform 1.5s ease; }
 .rv.in{ opacity:1; transform:none; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;} }
-.post, .work{ animation:fadeup .7s ease both; }
+.post, .work{ animation:fadeup 1.1s ease both; }
 @media (prefers-reduced-motion: reduce){
   .rv{ opacity:1; transform:none; transition:none; }
   .post, .work{ animation:none; }
@@ -126,37 +126,37 @@ p.gap-s{ margin-top:22px; }
 ::selection{ background:var(--rose-soft); }
 body{ background:#fffdfd; }
 header.site{ position:relative; }
-header.site::before{ content:"⟡"; display:block; color:var(--rose); font-size:13px; letter-spacing:.6em; margin-bottom:10px; animation:fadeup 1s ease both; }
-header.site .title{ animation:fadeup 1s ease .05s both; }
-header.site .tagline{ animation:fadeup 1s ease .12s both; color:var(--rose-deep); }
+header.site::before{ content:"⟡"; display:block; color:var(--rose); font-size:13px; letter-spacing:.6em; margin-bottom:10px; animation:fadeup 1.2s ease both; }
+header.site .title{ animation:fadeup 1.2s ease .05s both; }
+header.site .tagline{ animation:fadeup 1.2s ease .12s both; color:var(--rose-deep); }
 h2.sec{ border-bottom:1px solid #eee3e3; }
 h2.sec::after{ color:var(--rose); }
-.card{ transition:transform .45s ease, box-shadow .45s ease, border-color .45s ease; }
+.card{ transition:transform .8s ease, box-shadow .8s ease, border-color .8s ease; }
 .card:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(160,106,118,.10); border-color:#ecdede; }
-.work{ transition:transform .45s ease, box-shadow .45s ease, border-color .45s ease, background .3s ease; }
+.work{ transition:transform .8s ease, box-shadow .8s ease, border-color .8s ease, background .6s ease; }
 .work:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(160,106,118,.10); border-color:#ecdede; }
-.btn{ transition:all .35s ease; }
+.btn{ transition:all .7s ease; }
 .btn:hover{ border-color:var(--rose); color:var(--rose-deep); background:var(--rose-soft); }
 .btn.solid{ background:var(--rose-deep); border-color:var(--rose-deep); color:#fff; }
 .btn.solid:hover{ background:var(--rose); border-color:var(--rose); color:#fff; }
-.tabs button{ transition:all .35s ease; }
+.tabs button{ transition:all .7s ease; }
 .tabs button:hover{ border-color:var(--rose); color:var(--rose-deep); }
 .tabs button.now{ background:var(--rose-deep); border-color:var(--rose-deep); }
 nav.main{ box-shadow:0 -6px 24px rgba(160,106,118,.07); border-top:1px solid #f0e4e4; }
-nav.main a{ transition:all .35s ease; }
+nav.main a{ transition:all .7s ease; }
 nav.main a.now{ background:var(--rose-deep); border-color:var(--rose-deep); }
 .grid .cell{ transition:transform 1.1s ease, box-shadow .6s ease, opacity 1.1s ease; }
 .grid .cell:hover{ transform:scale(1.03); box-shadow:0 8px 20px rgba(160,106,118,.16); }
-.viewer.open{ animation:fadeup .6s ease both; }
-.reader:not([hidden]) .reader-box{ animation:readerin .45s cubic-bezier(.22,.9,.32,1) both; }
-.reader:not([hidden]) .reader-back{ animation:fadein .35s ease both; }
+.viewer.open{ animation:fadeup 1.1s ease both; }
+.reader:not([hidden]) .reader-box{ animation:readerin 1.1s cubic-bezier(.22,.9,.32,1) both; }
+.reader:not([hidden]) .reader-back{ animation:fadein .8s ease both; }
 @keyframes readerin{ from{ opacity:0; transform:translateY(16px) scale(.985);} to{ opacity:1; transform:none;} }
 @keyframes fadein{ from{ opacity:0;} to{ opacity:1;} }
 footer.site::before{ color:var(--rose); }
-.thbtn{ transition:all .35s ease; }
+.thbtn{ transition:all .7s ease; }
 .thbtn:hover{ border-color:var(--rose); color:var(--rose-deep); }
 input:focus, .searchbox:focus{ outline:none; border-color:var(--rose); box-shadow:0 0 0 3px var(--rose-soft); }
-.gate-box button{ background:var(--rose-deep); transition:background .35s ease; }
+.gate-box button{ background:var(--rose-deep); transition:background .7s ease; }
 .gate-box button:hover{ background:var(--rose); }
 @media (prefers-reduced-motion: reduce){
   header.site::before, header.site .title, header.site .tagline,
@@ -203,8 +203,8 @@ h2.sec::first-letter{ font-size:1.55em; color:var(--rose-deep); letter-spacing:0
 /* ==== Mediaの浮動ウィンドウ表示（2026-12-07） ==== */
 .mview{ position:fixed; inset:0; z-index:100; }
 .mview[hidden]{ display:none; }
-.mview-back{ position:absolute; inset:0; background:rgba(43,38,38,.45); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); animation:fadein .35s ease both; }
-.mview-box{ position:absolute; top:4svh; bottom:4svh; left:14px; right:14px; margin:0 auto; max-width:640px; background:#fff; border-radius:18px; box-shadow:0 12px 40px rgba(0,0,0,.25); padding:20px; overflow-y:auto; -webkit-overflow-scrolling:touch; animation:readerin .45s cubic-bezier(.22,.9,.32,1) both; }
+.mview-back{ position:absolute; inset:0; background:rgba(43,38,38,.45); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); animation:fadein .8s ease both; }
+.mview-box{ position:absolute; top:4svh; bottom:4svh; left:14px; right:14px; margin:0 auto; max-width:640px; background:#fff; border-radius:18px; box-shadow:0 12px 40px rgba(0,0,0,.25); padding:20px; overflow-y:auto; -webkit-overflow-scrolling:touch; animation:readerin 1.1s cubic-bezier(.22,.9,.32,1) both; }
 .mview-close{ position:sticky; top:0; float:right; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--soft); color:var(--sub); font-size:17px; line-height:1; cursor:pointer; z-index:2; }
 .mview-img{ width:100%; min-height:300px; border-radius:12px; background-size:contain; background-repeat:no-repeat; background-position:center; background-color:var(--soft); }
 .mview-cap{ margin-top:14px; }
@@ -269,7 +269,7 @@ h2.sec.emo::first-letter{ font-size:1em; }
 .c-jam{ color:#9e1b32; }
 
 /* ==== モーション追加（2026-12-07） ==== */
-.gate-box h1 span{ display:inline-block; opacity:0; animation:letterin .8s ease forwards; }
+.gate-box h1 span{ display:inline-block; opacity:0; animation:letterin 1.2s ease forwards; }
 .gate-box h1 span:nth-child(1){ animation-delay:.05s; }
 .gate-box h1 span:nth-child(2){ animation-delay:.11s; }
 .gate-box h1 span:nth-child(3){ animation-delay:.17s; }
@@ -330,7 +330,7 @@ html{ scroll-behavior:smooth; }
 /* 入口：BGM再生の確認 */
 .bgm-ask{ position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; background:rgba(255,253,253,.55); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
 .bgm-ask[hidden]{ display:none; }
-.bgm-ask-box{ background:#fff; border:1px solid #f0e2e6; border-radius:18px; box-shadow:0 12px 40px rgba(160,106,118,.18); padding:28px 30px 24px; text-align:center; animation:readerin .45s cubic-bezier(.22,.9,.32,1) both; }
+.bgm-ask-box{ background:#fff; border:1px solid #f0e2e6; border-radius:18px; box-shadow:0 12px 40px rgba(160,106,118,.18); padding:28px 30px 24px; text-align:center; animation:readerin 1.1s cubic-bezier(.22,.9,.32,1) both; }
 .bgm-ask-box p{ margin:0 0 18px; font-size:15px; letter-spacing:.08em; }
 .bgm-ask-btns{ display:flex; gap:16px; justify-content:center; }
 .bgm-ask-btns button{ border:1px solid rgba(185,138,148,.5); background:rgba(255,255,255,.92); color:#8e4a5b; border-radius:999px; padding:9px 30px; font-size:14px; font-weight:600; letter-spacing:.1em; cursor:pointer; box-shadow:0 0 14px rgba(185,138,148,.35); font-family:inherit; }
