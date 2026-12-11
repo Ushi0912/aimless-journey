@@ -410,3 +410,6 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 
 #dtabs button{ padding:7px 14px; font-size:13.5px; }
 #mtabs button{ padding:7px 14px; font-size:13.5px; }
+
+#dtabs button{ padding:6px 12px; font-size:12.5px; }
+#mtabs button{ padding:6px 12px; font-size:12.5px; }
