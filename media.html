@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=148">
-<script src="common.js?v=148"></script>
+<link rel="stylesheet" href="style.css?v=149">
+<script src="common.js?v=149"></script>
 </head>
 <body>
 <div class="wrap">
@@ -51,17 +51,6 @@
   </div>
 
 </div>
-<script src="media-img-1.js"></script>
-<script src="media-img-2.js"></script>
-<script src="media-img-3.js"></script>
-<script src="media-img-4.js"></script>
-<script src="media-img-5.js"></script>
-<script src="media-img-6.js"></script>
-<script src="media-img-7.js"></script>
-<script src="media-img-8.js"></script>
-<script src="media-img-9.js"></script>
-<script src="media-img-10.js"></script>
-<script src="media-img-11.js"></script>
 <script>
 // Illust / Template の切り替え
 document.getElementById('mtabs').addEventListener('click', function (e) {
@@ -173,15 +162,21 @@ function toGroups(items, groupSamePost) {
   if (!groups.length) { grid.innerHTML = '<p class="small">画像は準備中です。</p>'; return; }
   grid.innerHTML = groups.map(function (g, i) {
     var badge = g.items.length > 1 ? '<span class="cnt">' + g.items.length + '</span>' : '';
-    var zs = g.items[0].zoom ? ';background-size:' + g.items[0].zoom + '% auto' : '';
-    return '<div class="cell protected" data-i="' + i + '" style="background-image:url(' + resolveSrc(g.items[0].src) + ')' + zs + '">' + badge + '</div>';
+    var zs = g.items[0].zoom ? 'background-size:' + g.items[0].zoom + '% auto;' : '';
+    var key = g.items[0].src.split('/').pop();
+    var bg = (window.MEDIA_IMG && window.MEDIA_IMG[key]) ? 'background-image:url(' + window.MEDIA_IMG[key] + ');' : '';
+    return '<div class="cell protected" data-i="' + i + '" data-key="' + key + '" style="' + zs + bg + '">' + badge + '</div>';
   }).join('');
 }
 var cur = { groups: [], i: 0, showLink: false };
 function renderViewer() {
   var g = cur.groups[cur.i];
   var box = document.getElementById('mimgs');
-  box.innerHTML = g.items.map(function (it) { return '<div class="mslide"><img class="mview-img protected" src="' + resolveSrc(it.src) + '" alt=""></div>'; }).join('');
+  box.innerHTML = g.items.map(function (it) {
+    var key = it.src.split('/').pop();
+    var src = (window.MEDIA_IMG && window.MEDIA_IMG[key]) || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+    return '<div class="mslide"><img class="mview-img protected" data-key="' + key + '" src="' + src + '" alt=""></div>';
+  }).join('');
   box.scrollTop = 0;
   box.classList.toggle('fit', !cur.showLink && g.items.length === 1);
   var capEl = document.getElementById('mcap');
@@ -251,6 +246,26 @@ document.getElementById('tgrid').addEventListener('click', function (e) {
   var cell = e.target.closest('.cell'); if (!cell) return;
   openViewer(TPL_GROUPS, Number(cell.dataset.i), true);
 });
+
+function fillMediaImages() {
+  if (!window.MEDIA_IMG) return;
+  document.querySelectorAll('.cell[data-key]').forEach(function (c) {
+    var uri = window.MEDIA_IMG[c.dataset.key];
+    if (uri && !c.dataset.filled) { c.style.backgroundImage = 'url(' + uri + ')'; c.dataset.filled = '1'; }
+  });
+  document.querySelectorAll('.mview-img[data-key]').forEach(function (im) {
+    var uri = window.MEDIA_IMG[im.dataset.key];
+    if (uri && im.dataset.filled !== '1') { im.src = uri; im.dataset.filled = '1'; }
+  });
+}
+(function loadChunks(n) {
+  if (n > 7) return; /* 画像チャンクの数。増減したらここも変える */
+  var s = document.createElement('script');
+  s.src = 'media-img-' + n + '.js';
+  s.onload = function () { fillMediaImages(); loadChunks(n + 1); };
+  s.onerror = function () { fillMediaImages(); };
+  document.head.appendChild(s);
+})(1);
 </script>
 </body>
 </html>
