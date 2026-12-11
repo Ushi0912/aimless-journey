@@ -359,3 +359,5 @@ div[id^="sec-"] .card > p:first-child{ font-size:17px; letter-spacing:.18em; col
 div[id^="sec-"] .card > p:first-child::before{ content:'⟡ '; font-size:11px; color:var(--rose); vertical-align:2px; }
 div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; color:var(--rose); vertical-align:2px; }
 .reader-box, .mview-box{ top:calc(4svh + 46px); }
+.mview-linkwrap.btn{ margin:7px 10px; }
+.reader-post.btn, .reader-post .btn{ margin:7px 10px; }
