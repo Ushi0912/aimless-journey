@@ -124,7 +124,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function fadeIn() { fadeTo(BASE_VOL, 1400); }
     function fadeOutPause() {
       if (audio.paused) return;
-      fadeTo(0, 900, function () { audio.pause(); audio.volume = BASE_VOL; });
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+      var from = audio.volume, t0 = Date.now(), dur = 1600;
+      fadeTimer = setInterval(function () {
+        var k = Math.min(1, (Date.now() - t0) / dur);
+        audio.volume = Math.max(0, from * Math.pow(0.001, k));
+        if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = BASE_VOL; }
+      }, 30);
     }
     function tryPlay() {
       if (audio.paused) audio.volume = 0;
