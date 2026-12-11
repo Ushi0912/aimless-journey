@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function ensureInd() {
     if (ind) return ind;
     ind = document.createElement('div');
-    ind.textContent = '↓ 引っ張って更新';
+    ind.textContent = '↓';
     ind.style.cssText = 'position:fixed;top:8px;left:50%;transform:translate(-50%,-60px);z-index:200;background:rgba(255,255,255,.94);border:1px solid #eedfe2;color:#8e4a5b;font-size:12px;letter-spacing:.06em;padding:7px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(160,106,118,.18);opacity:0;transition:transform .18s ease,opacity .18s ease;pointer-events:none;';
     document.body.appendChild(ind);
     return ind;
