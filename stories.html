@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Short stories — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=158">
-<script src="common.js?v=158"></script>
+<link rel="stylesheet" href="style.css?v=159">
+<script src="common.js?v=159"></script>
 </head>
 <body>
 <div class="wrap">
@@ -69,7 +69,7 @@ function openReader(i) {
   document.getElementById('rprev').classList.toggle('off', i <= 0);
   document.getElementById('rnext').classList.toggle('off', i >= window.__WORKS.length - 1);
   document.getElementById('readerTitle').textContent = w.title;
-  document.getElementById('readerMeta').textContent = (w.desc || '') + '  ' + (w.date || '');
+  document.getElementById('readerMeta').textContent = (w.desc || '') + '  ' + (w.date || '') + '　' + w.body.replace(/\s/g, '').length.toLocaleString() + '字';
   document.getElementById('readerBody').innerHTML = w.body ? fmt(w.body) : '<p class="small">本文は準備中です。</p>';
   var rp = '';
   (w.imgs || []).forEach(function (fn, n) {
