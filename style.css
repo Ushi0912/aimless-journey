@@ -420,3 +420,12 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 #mtabs button{ padding:9px 18px; font-size:15.5px; }
 
 #dtabs button{ font-size:13px; }
+
+#ptabs{ display:none; }
+.guide{ display:flex; flex-direction:column; gap:10px; margin:18px 0 8px; }
+.guide-card{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; border:1px solid rgba(185,138,148,.38); border-radius:18px; background:rgba(255,255,255,.78); padding:14px 18px; box-shadow:0 0 14px rgba(185,138,148,.30), 0 2px 6px rgba(160,106,118,.08); font-family:inherit; cursor:pointer; text-decoration:none; }
+.guide-num{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--rose-soft); color:var(--rose-deep); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-weight:700; font-size:16px; }
+.guide-t{ font-family:'Cormorant Garamond',serif; font-size:19px; letter-spacing:.08em; color:#4a3436; }
+.guide-d{ margin-left:auto; font-size:12px; color:var(--muted,#9a7b83); }
+.panel-nav{ display:flex; justify-content:space-between; gap:10px; margin:34px 0 6px; }
+.panel-nav button{ border:1px solid rgba(185,138,148,.38); border-radius:999px; background:rgba(255,255,255,.78); color:#6d565c; padding:9px 18px; font-size:13.5px; font-family:inherit; box-shadow:0 0 12px rgba(185,138,148,.30); cursor:pointer; }

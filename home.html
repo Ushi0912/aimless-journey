@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Start here — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=213">
-<script src="common.js?v=213"></script>
+<link rel="stylesheet" href="style.css?v=214">
+<script src="common.js?v=214"></script>
 </head>
 <body>
 <div class="wrap">
@@ -30,9 +30,19 @@
   <section class="panel" id="panel-top">
 <h2 class="sec">このサイトについて</h2>
   <p>ご覧いただきありがとうございます。<br>こちらは当アカウント並びに自カプについてのまとめサイトです。</p>
-  <p>上の方で光っている3つのボタンにある情報を読めば、このアカウントとカプの基本的なことが分かります。<br>さらに詳しい情報は下のバーにあるボタンから読むことができます。興味を持って頂けたら嬉しいです。</p>
+  <p>下の「読む順番」のとおりに読んでいただければ、このアカウントとカプのことが分かります。<br>興味を持って頂けたら嬉しいです。</p>
   <p>※ 当サイトに掲載している情報・文章・画像の無断転載および外部への持ち出しは、固くお断りいたします。</p>
 
+
+
+  <h2 class="sec">読む順番</h2>
+  <div class="guide">
+    <button type="button" class="guide-card" data-sec="about"><span class="guide-num">1</span><span class="guide-t">About</span><span class="guide-d">アカウントのこと</span></button>
+    <button type="button" class="guide-card" data-sec="character"><span class="guide-num">2</span><span class="guide-t">Character</span><span class="guide-d">ふたりのこと</span></button>
+    <a class="guide-card" href="database.html"><span class="guide-num">3</span><span class="guide-t">Database</span><span class="guide-d">もっと詳しく</span></a>
+    <a class="guide-card" href="stories.html"><span class="guide-num">4</span><span class="guide-t">Short stories</span><span class="guide-d">小説</span></a>
+    <a class="guide-card" href="media.html"><span class="guide-num">5</span><span class="guide-t">Media</span><span class="guide-d">イラスト・テンプレート</span></a>
+  </div>
 
   <h2 class="sec">外部リンク</h2>
   <p class="ctr ext-note">公式サイト風に作った別ページです。気になる方はどうぞ。</p>
@@ -42,7 +52,6 @@
   </section>
 
   <section class="panel" id="panel-about" hidden>
-<p class="toc"><a href="#about-profile">Profile</a>⟡<a href="#about-account">Account</a>⟡<a href="#about-ng">Not understand</a><br><a href="#about-world">World view</a>⟡<a href="#about-community">To the community</a></p>
 <h2 class="sec" id="about-profile">Profile</h2>
 <p class="ctr">うし ┊ o20 u25</p>
 <p class="gap-s">マイペースなゆるいおたくです。</p>
@@ -91,6 +100,7 @@
 
 <h2 class="sec" id="about-community">To the community</h2>
 <p>同界隈の方につきまして、当方は「<span class="mk">人の数だけ世界がある</span>」というスタンスでおります。ですので当方と違う世界観や設定、解釈もFF様のものは全て大切にしたいと思っています。<br>色んな世界を覗くことが好きなため、当方からお2人について話しかけることもあります。FF様も遠慮なくお声がけいただけると嬉しいです。</p>
+  <div class="panel-nav"><button type="button" data-sec="top">← Top</button><button type="button" data-sec="character">次へ：Character →</button></div>
   </section>
 
   <section class="panel" id="panel-character" hidden>
@@ -125,6 +135,7 @@
 <p class="gap-s ctr">🐇 → 🐍<br>学園内外問わず「ジャミル」呼び。</p>
 <p class="ctr">CP名：<strong>ジャミルイ</strong>　CP記号：🐍🐇<br>
 <span class="small">2人それぞれの呼び方についてこだわりはありませんので、<br>お好きに呼んでいただければと思います。</span></p>
+  <div class="panel-nav"><button type="button" data-sec="about">← About</button><button type="button" data-sec="top">Topに戻る</button></div>
   </section>
 
   <footer class="site">© akibi_n</footer>
@@ -140,8 +151,8 @@
     });
     window.scrollTo(0, 0);
   }
-  tabs.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sec]'); if (!b) return;
     show(b.dataset.sec);
     history.replaceState(null, '', b.dataset.sec === 'top' ? 'home.html' : '#' + b.dataset.sec);
   });
